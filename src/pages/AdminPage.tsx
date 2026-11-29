@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
-import { UserPlus, Copy, RefreshCw, Download, Trash2, Key, Shield, Clock } from 'lucide-react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { UserPlus, Copy, RefreshCw, Download, Trash2, Key, Shield, Clock, BookOpen } from 'lucide-react';
 import { PageHeader } from '../components/layout';
 import { Button, Badge, DataTable, ConfirmModal, Modal, Input, SkeletonTable } from '../components/ui';
 import type { Column } from '../components/ui';
 import { useToast } from '../components/ui/Toast';
 import { useAdminUsers, useApiKeys } from '../hooks/useApi';
 import type { AdminUser, ApiKey } from '../lib/mock-data';
-import { createInviteLink } from '../lib/api';
+import { createInviteLink, fetchLibrary, addLibraryItem, deleteLibraryItem, type LibraryItem } from '../lib/api';
 import { parseApiError } from '../lib/errors';
 import './AdminPage.css';
 
@@ -16,6 +16,60 @@ export const AdminPage: React.FC = () => {
     const apiKeys = useApiKeys();
     const [retentionDays, setRetentionDays] = useState(90);
     const [deleteKeyModal, setDeleteKeyModal] = useState<{ open: boolean; id: string; name: string }>({ open: false, id: '', name: '' });
+
+    const [library, setLibrary] = useState<LibraryItem[]>([]);
+    const [libraryLoading, setLibraryLoading] = useState(true);
+    const [libraryUrl, setLibraryUrl] = useState('');
+    const [libraryBusy, setLibraryBusy] = useState(false);
+    const fileRef = useRef<HTMLInputElement>(null);
+
+    const loadLibrary = useCallback(async () => {
+        try {
+            setLibrary(await fetchLibrary());
+        } catch (err) {
+            toast.addToast(parseApiError(err).message, 'error');
+        } finally {
+            setLibraryLoading(false);
+        }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+    useEffect(() => { loadLibrary(); }, [loadLibrary]);
+
+    const addToLibrary = async (input: { url?: string; file?: File }) => {
+        setLibraryBusy(true);
+        try {
+            await addLibraryItem(input);
+            setLibraryUrl('');
+            toast.addToast('Added to the training library', 'success');
+            await loadLibrary();
+        } catch (err) {
+            toast.addToast(parseApiError(err).message, 'error');
+        } finally {
+            setLibraryBusy(false);
+            if (fileRef.current) fileRef.current.value = '';
+        }
+    };
+    const removeFromLibrary = async (item: LibraryItem) => {
+        try {
+            await deleteLibraryItem(item.sourceId);
+            await loadLibrary();
+        } catch (err) {
+            toast.addToast(parseApiError(err).message, 'error');
+        }
+    };
+
+    const libraryColumns: Column<LibraryItem>[] = [
+        { key: 'title', header: 'Title', render: (r) => <span style={{ fontWeight: 500 }}>{r.title}</span> },
+        { key: 'chunks', header: 'Chunks', width: '90px' },
+        { key: 'addedAt', header: 'Added', width: '120px', render: (r) => (r.addedAt ? new Date(r.addedAt).toLocaleDateString() : '') },
+        {
+            key: 'actions', header: '', width: '60px', render: (r) => (
+                <button className="row-action-btn row-action-danger" title="Delete" onClick={() => removeFromLibrary(r)}>
+                    <Trash2 size={14} />
+                </button>
+            )
+        },
+    ];
 
     const [inviteOpen, setInviteOpen] = useState(false);
     const [inviteEmail, setInviteEmail] = useState('');
@@ -103,6 +157,33 @@ export const AdminPage: React.FC = () => {
                 </div>
                 {users.isLoading ? <SkeletonTable rows={3} cols={3} /> : (
                     <DataTable columns={userColumns} data={users.data || []} keyField="id" />
+                )}
+            </section>
+
+            {/* Training library */}
+            <section className="admin-section">
+                <div className="section-header">
+                    <div className="section-header-text">
+                        <BookOpen size={18} />
+                        <h3>Training Library</h3>
+                    </div>
+                </div>
+                <p className="retention-desc">Add a link or a PDF, HTML, Markdown or text file. It is indexed into the shared library right away.</p>
+                <div className="library-add">
+                    <Input label="Link" placeholder="https://..." value={libraryUrl} onChange={e => setLibraryUrl(e.target.value)} />
+                    <Button size="sm" disabled={libraryBusy || !libraryUrl.trim()} onClick={() => addToLibrary({ url: libraryUrl.trim() })}>
+                        {libraryBusy ? 'Adding...' : 'Add link'}
+                    </Button>
+                    <input
+                        ref={fileRef}
+                        type="file"
+                        accept=".pdf,.html,.htm,.md,.txt"
+                        disabled={libraryBusy}
+                        onChange={e => { const f = e.target.files?.[0]; if (f) addToLibrary({ file: f }); }}
+                    />
+                </div>
+                {libraryLoading ? <SkeletonTable rows={2} cols={4} /> : (
+                    <DataTable columns={libraryColumns} data={library} keyField="sourceId" emptyState={<p className="retention-desc">Nothing added yet.</p>} />
                 )}
             </section>
 

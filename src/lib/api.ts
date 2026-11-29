@@ -40,6 +40,26 @@ export const createInviteLink = async (email: string, days: number): Promise<str
   return data.link;
 };
 
+/* ===== Training library (ADMIN only) ===== */
+export interface LibraryItem { sourceId: string; title: string; url: string; chunks: number; addedAt: string | null }
+
+export const fetchLibrary = async (): Promise<LibraryItem[]> => {
+  const { data } = await apiClient.get<LibraryItem[]>('/library');
+  return data;
+};
+
+export const addLibraryItem = async (input: { url?: string; file?: File; title?: string }): Promise<void> => {
+  const formData = new FormData();
+  formData.append('title', input.title ?? '');
+  if (input.file) formData.append('file', input.file);
+  else formData.append('url', input.url ?? '');
+  await apiClient.post('/library', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+};
+
+export const deleteLibraryItem = async (sourceId: string): Promise<void> => {
+  await apiClient.delete(`/library/${encodeURIComponent(sourceId)}`);
+};
+
 /* ===== Health ===== */
 export const fetchHealth = async (): Promise<{ status: 'healthy' | 'degraded' | 'down' }> => {
   const { data } = await apiClient.get('/health');
