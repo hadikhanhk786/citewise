@@ -65,6 +65,7 @@ services:
       # Separate database so Prisma (api) never touches the RAG tables.
       DATABASE_URL: postgresql+psycopg://citewise:${POSTGRES_PASSWORD}@postgres:5432/rag
       LLM_PROVIDER: ollama
+      GPU_TOKEN: ${GPU_TOKEN}   # authorizes GET /library/export
       OLLAMA_BASE_URL: http://gpu-router:11434
       SEARXNG_URL: http://searxng:8080
       OLLAMA_CHAT_MODEL: ${OLLAMA_CHAT_MODEL}

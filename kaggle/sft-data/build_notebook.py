@@ -57,7 +57,7 @@ subprocess.run(["ollama", "pull", TEACHER], env={**os.environ, "OLLAMA_HOST": f"
 print("teacher ready")"""),
 
 ("code", """# Fetch sources (sparse, shallow clones) and split into heading-based chunks.
-import glob, random, re, html
+import glob, json, random, re, html
 random.seed(7)
 os.makedirs("/tmp/src", exist_ok=True)
 
@@ -95,6 +95,19 @@ def chunks(text):
     return [p.strip() for p in parts if len(p) > 400]
 
 items = []
+# Material the owner added in the Admin "Training Library" panel (needs the CITEWISE_GPU_TOKEN secret).
+SERVER = "https://130-210-13-215.sslip.io"
+try:
+    from kaggle_secrets import UserSecretsClient
+    req = urllib.request.Request(f"{SERVER}/library/export",
+                                 headers={"Authorization": "Bearer " + UserSecretsClient().get_secret("CITEWISE_GPU_TOKEN")})
+    for line in urllib.request.urlopen(req, timeout=60).read().decode().splitlines():
+        doc = json.loads(line)
+        items += [{"source": "my-library", "repo": doc["url"] or doc["title"], "file": doc["title"], "text": c}
+                  for c in chunks(doc["text"])]
+    print("my-library chunks:", len(items))
+except Exception as e:
+    print("my-library skipped:", e)
 for name, repo, paths, pattern, cap in SOURCES:
     found = []
     repos = OWN_REPOS if repo is None else [repo]

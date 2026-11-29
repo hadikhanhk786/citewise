@@ -4,11 +4,14 @@ Chunks live in rag_chunks under LIBRARY_WORKSPACE_ID with source_id "lib:user:<s
 so chat (HYBRID/NOTES) finds them like the built-in library. Called by the Node API (ADMIN only).
 """
 import asyncio
+import hmac
+import json
 import re
 from datetime import datetime, timezone
 from typing import Optional
 
-from fastapi import APIRouter, Depends, File, Form, UploadFile
+from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, UploadFile
+from fastapi.responses import Response
 from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -105,3 +108,22 @@ async def delete_item(source_id: str, db: AsyncSession = Depends(get_db)):
                                             RagChunk.source_id == source_id))
     await db.commit()
     return {"deleted": source_id}
+
+
+@router.get("/export")
+async def export_items(authorization: str = Header(""), db: AsyncSession = Depends(get_db)):
+    """User-added items as JSONL {source, title, url, text}, for the Kaggle training-data notebook."""
+    token = authorization.removeprefix("Bearer ").strip()
+    if not settings.GPU_TOKEN or not hmac.compare_digest(token, settings.GPU_TOKEN):
+        raise HTTPException(status_code=401, detail="Unauthorized")
+    q = (select(RagChunk.source_id, RagChunk.content, RagChunk.metadata_)
+         .where(RagChunk.workspace_id == settings.LIBRARY_WORKSPACE_ID, RagChunk.source_id.like(PREFIX + "%"))
+         .order_by(RagChunk.source_id, RagChunk.chunk_index))
+    items: dict[str, dict] = {}
+    for source_id, content, meta in (await db.execute(q)).all():
+        item = items.setdefault(source_id, {"source": source_id, "title": (meta or {}).get("title", ""),
+                                            "url": (meta or {}).get("url", ""), "parts": []})
+        item["parts"].append(content)
+    lines = [json.dumps({"source": i["source"], "title": i["title"], "url": i["url"],
+                         "text": "\n\n".join(i["parts"])}) for i in items.values()]
+    return Response("\n".join(lines) + ("\n" if lines else ""), media_type="application/x-ndjson")

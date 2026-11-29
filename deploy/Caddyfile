@@ -2,6 +2,10 @@
 	handle /gpu/* {
 		reverse_proxy gpu-router:8080
 	}
+	# Training export for the Kaggle notebook; the rag service checks the GPU_TOKEN bearer itself.
+	handle /library/export {
+		reverse_proxy rag:8000
+	}
 	handle {
 		reverse_proxy api:3000
 	}

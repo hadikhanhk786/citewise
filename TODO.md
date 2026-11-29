@@ -35,7 +35,7 @@
   - [x] part 1: server endpoint + tests done
   - [x] part 2: Admin page modal (email + days, shows link with Copy button)
 - [ ] Admin page lists real workspace members instead of `mockAdminUsers` (after the invite item)
-- [ ] **Owner request, do first (after the invite UI):** Training library: the owner adds material from the UI
+- [x] **Owner request, do first (after the invite UI):** Training library: the owner adds material from the UI
   (a link, a PDF, an HTML/Markdown/text file). It is indexed into the shared docs library right away (chat
   uses it in HYBRID/NOTES) and is exported for the Kaggle training-data notebook. ADMIN only. No new
   dependencies, no schema change: everything lives in `rag_chunks` under `settings.LIBRARY_WORKSPACE_ID`
@@ -43,6 +43,7 @@
   - [x] step 1 done (python-service endpoints + tests)
   - [x] step 2 done (server /api/library routes + tests)
   - [x] step 3 done (Admin page Training Library panel: add link, upload file, list, delete)
+  - [x] step 4 done (GET /library/export with GPU_TOKEN bearer, Caddy route, my-library source in sft-data notebook; push the notebook with `kaggle kernels push -p kaggle/sft-data` and add the CITEWISE_GPU_TOKEN secret to it)
   1. python-service: `POST /library/add` (multipart `file` OR form `url`, plus `title`): PDF via `PDFService`,
      HTML via the stdlib parser in `services/websearch.py`, md/txt as-is; chunk + embed like
      `scripts/build_library.py`. `GET /library/items` (distinct user-added sources with chunk counts) and
@@ -59,3 +60,4 @@
 - Delete a source, rename a chat, copy answer with citations
 - Click a citation to open the PDF at that page
 - Short local-setup guide
+- Python deps: `psycopg-binary==3.1.18` pin fails to install, `sqlalchemy==2.0.28` pin breaks collection on Python 3.13 (use 3.11 + a tiktoken stub offline)

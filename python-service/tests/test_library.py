@@ -1,4 +1,5 @@
 """Training library endpoints: embeddings and DB are mocked."""
+import json
 from io import BytesIO
 from unittest.mock import AsyncMock, MagicMock, patch
 
@@ -64,3 +65,26 @@ def test_add_rejects_unknown_file_type(client, db):
 def test_delete_only_user_items(client, db):
     assert client.delete("/library/items/lib:postgres").status_code == 404
     assert client.delete("/library/items/lib:user:my-notes").status_code == 200
+
+
+def test_export_needs_token(client, db, monkeypatch):
+    monkeypatch.setattr("app.routers.library.settings.GPU_TOKEN", "secret")
+    assert client.get("/library/export").status_code == 401
+    assert client.get("/library/export", headers={"Authorization": "Bearer nope"}).status_code == 401
+
+
+def test_export_disabled_without_configured_token(client, db, monkeypatch):
+    monkeypatch.setattr("app.routers.library.settings.GPU_TOKEN", "")
+    assert client.get("/library/export", headers={"Authorization": "Bearer "}).status_code == 401
+
+
+def test_export_returns_jsonl_per_item(client, db, monkeypatch):
+    monkeypatch.setattr("app.routers.library.settings.GPU_TOKEN", "secret")
+    meta = {"title": "My Notes", "url": ""}
+    result = MagicMock()
+    result.all.return_value = [("lib:user:my-notes", "first", meta), ("lib:user:my-notes", "second", meta)]
+    db.execute.return_value = result
+    r = client.get("/library/export", headers={"Authorization": "Bearer secret"})
+    assert r.status_code == 200
+    rows = [json.loads(line) for line in r.text.splitlines()]
+    assert rows == [{"source": "lib:user:my-notes", "title": "My Notes", "url": "", "text": "first\n\nsecond"}]
