@@ -67,7 +67,7 @@ export interface AdminUser {
   name: string;
   email: string;
   role: 'admin' | 'member' | 'viewer';
-  lastActive: string;
+  joined: string;
 }
 
 export interface ApiKey {
@@ -165,9 +165,9 @@ export const mockInsightsData = {
 };
 
 export const mockAdminUsers: AdminUser[] = [
-  { id: 'u1', name: 'Alex Kim', email: 'alex@company.io', role: 'admin', lastActive: '2 min ago' },
-  { id: 'u2', name: 'Sara Chen', email: 'sara@company.io', role: 'member', lastActive: '1 hour ago' },
-  { id: 'u3', name: 'Mike Johnson', email: 'mike@company.io', role: 'viewer', lastActive: '3 days ago' },
+  { id: 'u1', name: 'Alex Kim', email: 'alex@company.io', role: 'admin', joined: '2026-01-15' },
+  { id: 'u2', name: 'Sara Chen', email: 'sara@company.io', role: 'member', joined: '2026-02-01' },
+  { id: 'u3', name: 'Mike Johnson', email: 'mike@company.io', role: 'viewer', joined: '2026-02-20' },
 ];
 
 export const mockApiKeys: ApiKey[] = [

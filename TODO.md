@@ -36,7 +36,7 @@
   - no schema change; invites stay stateless (no list/revoke in this item)
   - [x] part 1: server endpoint + tests done
   - [x] part 2: Admin page modal (email + days, shows link with Copy button)
-- [ ] Admin page lists real workspace members instead of `mockAdminUsers` (after the invite item)
+- [x] Admin page lists real members (GET /api/auth/users, ADMIN only; shows Joined date since last-active isn't tracked)
 - [x] **Owner request, do first (after the invite UI):** Training library: the owner adds material from the UI
   (a link, a PDF, an HTML/Markdown/text file). It is indexed into the shared docs library right away (chat
   uses it in HYBRID/NOTES) and is exported for the Kaggle training-data notebook. ADMIN only. No new

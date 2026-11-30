@@ -8,7 +8,7 @@ jest.mock('jsonwebtoken', () => ({ verify: jest.fn() }));
 
 jest.mock('../clients/aiClient', () => ({ aiClient: { get: jest.fn(), post: jest.fn() } }));
 jest.mock('../lib/prisma', () => ({
-  prisma: { user: { findUnique: jest.fn() }, $transaction: jest.fn() },
+  prisma: { user: { findUnique: jest.fn(), findMany: jest.fn() }, $transaction: jest.fn() },
 }));
 
 describe('invite tokens', () => {
@@ -71,5 +71,31 @@ describe('POST /api/auth/invites (admin only)', () => {
     const url = new URL(res.body.link);
     expect(url.searchParams.get('email')).toBe('friend@example.com');
     expect(inviteMatches(url.searchParams.get('invite')!, 'friend@example.com')).toBe(true);
+  });
+});
+
+describe('GET /api/auth/users (admin only)', () => {
+  const get = () => request(app).get('/api/auth/users').set('Authorization', 'Bearer t');
+  const asRole = (role: string) => {
+    (jwt.verify as jest.Mock).mockReturnValue({ userId: 'u1', role });
+    (prisma.user.findUnique as jest.Mock).mockResolvedValue({ id: 'u1', email: 'a@example.com', role });
+  };
+
+  it('403 for a non-admin', async () => {
+    asRole('MEMBER');
+    expect((await get()).status).toBe(403);
+  });
+
+  it('lists members without password hashes', async () => {
+    asRole('ADMIN');
+    (prisma.user.findMany as jest.Mock).mockResolvedValue([
+      { id: 'u1', name: 'Ann Lee', email: 'a@example.com', role: 'ADMIN', createdAt: new Date('2026-01-02T10:00:00Z') },
+    ]);
+    const res = await get();
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual([
+      expect.objectContaining({ id: 'u1', role: 'admin', joined: '2026-01-02' }),
+    ]);
+    expect(JSON.stringify(res.body)).not.toContain('passwordHash');
   });
 });

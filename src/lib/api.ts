@@ -232,8 +232,8 @@ export const fetchInsights = async (): Promise<InsightsData> => {
 };
 
 export const fetchAdminUsers = async (): Promise<AdminUser[]> => {
-  const { mockAdminUsers } = await import('./mock-data');
-  return mockAdminUsers;
+  const { data } = await apiClient.get('/auth/users');
+  return data;
 };
 
 export const fetchApiKeys = async (): Promise<ApiKey[]> => {

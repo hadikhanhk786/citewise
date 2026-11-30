@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { authService } from './auth.service';
+import { prisma } from '../../lib/prisma';
 import { createInvite } from '../../lib/invite';
 
 export const authController = {
@@ -26,6 +27,18 @@ export const authController = {
     const appUrl = process.env.APP_URL || 'https://hadikhanhk786.github.io/citewise';
     const token = createInvite(email, req.body.days);
     res.status(201).json({ link: `${appUrl}/register?email=${encodeURIComponent(email)}&invite=${token}` });
+  },
+
+  listUsers: async (_req: Request, res: Response, next: NextFunction) => {
+    try {
+      const users = await prisma.user.findMany({
+        select: { id: true, name: true, email: true, role: true, createdAt: true },
+        orderBy: { createdAt: 'asc' },
+      });
+      res.json(users.map((u) => ({ ...u, role: u.role.toLowerCase(), joined: u.createdAt.toISOString().slice(0, 10) })));
+    } catch (error) {
+      next(error);
+    }
   },
 
   getMe: async (req: Request, res: Response, next: NextFunction) => {

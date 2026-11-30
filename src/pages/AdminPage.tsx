@@ -117,7 +117,7 @@ export const AdminPage: React.FC = () => {
                 return <Badge variant={v}>{r.role.charAt(0).toUpperCase() + r.role.slice(1)}</Badge>;
             }
         },
-        { key: 'lastActive', header: 'Last Active', width: '120px' },
+        { key: 'joined', header: 'Joined', width: '120px' },
     ];
 
     const keyColumns: Column<ApiKey>[] = [
