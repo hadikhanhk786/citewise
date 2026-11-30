@@ -47,6 +47,7 @@ describe('/api/library (admin only)', () => {
     asRole('ADMIN');
     const res = await auth(request(app).post('/api/library')).attach('file', Buffer.from('MZ'), 'a.exe');
     expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('BAD_REQUEST');
   });
 
   it('lists and deletes items', async () => {

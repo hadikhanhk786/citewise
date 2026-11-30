@@ -24,6 +24,8 @@
 - python tests can't be collected offline: need DATABASE_URL + OPENAI_API_KEY env vars and tiktoken downloads encodings at import (also sqlalchemy==2.0.28 pin breaks on newer Python typing)
 - python tests using tiktoken need network to download encodings (fail offline)
 
+- [x] upload filter rejected bad file types with code INTERNAL_SERVER_ERROR (now BAD_REQUEST); lint any removed there
+
 ## Features (keep simple)
 - [x] **Owner request, do first:** Invite UI. Make the Admin page "Invite Member" button work:
   - server: `POST /api/auth/invites` `{ email, days? }`, signed-in **ADMIN only** (use middleware/rbac.ts),

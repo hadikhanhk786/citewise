@@ -1,3 +1,4 @@
+import type { Request } from 'express';
 import multer from 'multer';
 import { AppError } from './error-handler';
 import path from 'path';
@@ -21,10 +22,10 @@ const limits = {
 
 // File filter for type validation
 const makeFilter = (mimes: string[], exts: string[]) =>
-  (req: any, file: Express.Multer.File, cb: multer.FileFilterCallback) => {
+  (_req: Request, file: Express.Multer.File, cb: multer.FileFilterCallback) => {
     const ext = path.extname(file.originalname).toLowerCase();
     if (!mimes.includes(file.mimetype) || !exts.includes(ext)) {
-      return cb(new AppError(`Invalid file type. Only ${exts.join(', ')} are allowed.`, 400));
+      return cb(new AppError(`Invalid file type. Only ${exts.join(', ')} are allowed.`, 400, 'BAD_REQUEST'));
     }
     cb(null, true);
   };
