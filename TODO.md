@@ -16,7 +16,8 @@
 - [x] chat send-message schema didn't validate `sourceIds` (now must be a list of UUIDs)
 - python-service/requirements.txt pins psycopg-binary 3.1.18 transitively (`psycopg[binary]==3.1.18`), which no longer installs on current Python indexes (found installing deps)
 - Server tests need DATABASE_URL, JWT_SECRET, PY_AI_BASE_URL env vars set (not documented for tests)
-- Root `npm run lint` still fails (~32 errors: mostly no-explicit-any; set-state-in-effect in ChatPage; fast-refresh exports in Toast/AuthContext; no-namespace in server auth.ts)
+- Root `npm run lint` still fails (13 errors left): no-explicit-any in analytics.service, auth.service (JWT expiresIn), chat.service, sources.service; set-state-in-effect in ChatPage; fast-refresh exports in Toast/AuthContext
+- [x] lint: removed `any` and unused vars in app.ts, validate.ts, error-handler.ts; auth.ts namespace disabled (Express augmentation)
 - [x] LoginPage: replaced `any` catch types (lint); api.ts now typed; axios.ts and audit.service.ts typed
 - [x] removed unused vars in chat.service.ts and middleware/auth.ts (lint)
 - [x] ChatPage toggleCitation used a ternary as a statement (lint no-unused-expressions)

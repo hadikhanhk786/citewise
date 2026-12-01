@@ -68,6 +68,7 @@ export const errorHandler = (
   err: unknown,
   req: Request,
   res: Response,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   _next: NextFunction,
 ) => {
   const requestId = (req.id as string) ?? (req.headers['x-request-id'] as string) ?? undefined;
@@ -81,7 +82,7 @@ export const errorHandler = (
   let sourceType: ErrorSourceType = inferSourceType(endpoint);
   let sourceId: string | undefined;
   let workspaceId: string | undefined =
-    req.body?.workspaceId || (req.query?.workspaceId as string) || (req.params as any)?.workspaceId;
+    req.body?.workspaceId || (req.query?.workspaceId as string) || req.params?.workspaceId;
 
   if (err instanceof ZodError) {
     statusCode = 422;
@@ -121,13 +122,13 @@ export const errorHandler = (
     requestId,
     metadata: {
       method: req.method,
-      userId: (req as any).user?.id,
+      userId: req.user?.id,
       ...(details ? { details } : {}),
     },
     stack: err instanceof Error ? err.stack : null,
   });
 
-  const body: any = {
+  const body: { error: Record<string, unknown> } = {
     error: {
       code,
       message,
@@ -138,7 +139,7 @@ export const errorHandler = (
   };
 
   if (env.NODE_ENV !== 'production' && err instanceof Error && !(err instanceof AppError)) {
-    body.error.details = { ...(body.error.details ?? {}), debug: err.message };
+    body.error.details = { ...((body.error.details as object | undefined) ?? {}), debug: err.message };
   }
 
   res.status(statusCode).json(body);

@@ -32,7 +32,7 @@ app.use(pinoHttp({
     res.setHeader('X-Request-ID', id);
     return id;
   },
-  customProps: function (req: any) {
+  customProps: function (req: express.Request) {
     return {
       workspaceId: req.body?.workspaceId || req.query?.workspaceId || req.params?.workspaceId,
       userId: req.user?.id

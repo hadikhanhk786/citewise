@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
-import { ZodObject, ZodSchema } from 'zod';
+import { ZodSchema } from 'zod';
 
-export const validate = (schema: ZodObject<any> | ZodSchema) => (req: Request, res: Response, next: NextFunction) => {
+export const validate = (schema: ZodSchema) => (req: Request, res: Response, next: NextFunction) => {
   try {
     schema.parse({
       body: req.body,
