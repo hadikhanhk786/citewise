@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
+import jwt, { type SignOptions } from 'jsonwebtoken';
 import { prisma } from '../../lib/prisma';
 import { env } from '../../config/env';
 import { AppError } from '../../middleware/error-handler';
@@ -69,7 +69,7 @@ export const authService = {
     const token = jwt.sign(
       { userId: result.user.id, role: result.user.role },
       env.JWT_SECRET,
-      { expiresIn: env.JWT_EXPIRES_IN as any }
+      { expiresIn: env.JWT_EXPIRES_IN as SignOptions['expiresIn'] }
     );
 
     return { user: result.user, token, workspace: result.workspace };
@@ -100,7 +100,7 @@ export const authService = {
     const token = jwt.sign(
       { userId: user.id, role: user.role },
       env.JWT_SECRET,
-      { expiresIn: env.JWT_EXPIRES_IN as any }
+      { expiresIn: env.JWT_EXPIRES_IN as SignOptions['expiresIn'] }
     );
 
     return { user, token };

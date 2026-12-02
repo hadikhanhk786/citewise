@@ -24,7 +24,7 @@ async function markSourceErrored(
   await prisma.source.update({
     where: { id: sourceId },
     // Cast until Prisma client regen picks up errorCode/errorReason columns.
-    data: { status: 'ERROR', errorCode: code, errorReason: message } as any,
+    data: { status: 'ERROR', errorCode: code, errorReason: message },
   }).catch((e) => logger.error({ e }, 'Failed to mark source ERROR'));
 
   await logError({

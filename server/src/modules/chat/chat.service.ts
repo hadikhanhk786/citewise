@@ -117,7 +117,7 @@ export const chatService = {
           sessionId,
           sender: 'ASSISTANT',
           content: fallback,
-          citations: [{ error: true, code }] as any,
+          citations: [{ error: true, code }],
         },
       });
 

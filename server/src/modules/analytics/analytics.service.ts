@@ -54,7 +54,7 @@ export const analyticsService = {
     const activity = recentActivity.map((log) => ({
       id: log.id,
       type: mapActionToType(log.action),
-      description: formatActivityDescription(log.action, log.metadata, log.user?.name),
+      description: formatActivityDescription(log.action, log.metadata as Meta, log.user?.name),
       timestamp: formatRelativeTime(log.createdAt),
     }));
 
@@ -102,7 +102,7 @@ export const analyticsService = {
 
     const totalAssistant = assistantMessages.length;
     const withCitations = assistantMessages.filter((m) => {
-      const c = m.citations as any;
+      const c = m.citations as Array<{ error?: boolean }> | null;
       return Array.isArray(c) && c.length > 0 && !c[0]?.error;
     }).length;
 
@@ -123,7 +123,7 @@ export const analyticsService = {
       id: log.id,
       action: log.action,
       user: log.user?.email ?? 'system',
-      details: formatAuditDetails(log.action, log.metadata),
+      details: formatAuditDetails(log.action, log.metadata as Meta),
       timestamp: new Date(log.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     }));
 
@@ -160,14 +160,16 @@ function mapActionToType(action: string): 'indexed' | 'chat' | 'upload' | 'error
   return 'chat';
 }
 
-function formatActivityDescription(action: string, metadata: any, userName?: string): string {
+type Meta = Record<string, string | undefined> | null | undefined;
+
+function formatActivityDescription(action: string, metadata: Meta, userName?: string): string {
   const by = userName ? ` by ${userName}` : '';
   if (metadata?.title) return `${action}: "${metadata.title}"${by}`;
   if (metadata?.description) return `${metadata.description}${by}`;
   return `${action}${by}`;
 }
 
-function formatAuditDetails(action: string, metadata: any): string {
+function formatAuditDetails(action: string, metadata: Meta): string {
   if (!metadata) return action;
   if (metadata.title) return `${action}: "${metadata.title}"`;
   if (metadata.description) return metadata.description;
