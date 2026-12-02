@@ -32,7 +32,7 @@ const markdownComponents = {
 };
 
 export const ChatPage: React.FC = () => {
-    const [selectedSession, setSelectedSession] = useState<string | null>(null);
+    const [chosenSession, setSelectedSession] = useState<string | null>(null);
     const [isNewChat, setIsNewChat] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
     const [inputText, setInputText] = useState('');
@@ -54,6 +54,8 @@ export const ChatPage: React.FC = () => {
     const { user } = useAuth();
     const userInitials = (user?.name || user?.email || '?').split(/[\s@]+/).filter(Boolean).slice(0, 2).map(w => w[0]?.toUpperCase()).join('');
     const sessions = useChatSessions();
+    // Default to the most recent chat until the user picks one or starts a new chat.
+    const selectedSession = chosenSession ?? (isNewChat ? null : sessions.data?.[0]?.id ?? null);
     const messages = useChatMessages(selectedSession);
     const sendMutation = useSendMessage();
     const createSession = useCreateChatSession();
@@ -82,12 +84,6 @@ export const ChatPage: React.FC = () => {
         const timer = setInterval(() => setWaitSeconds(s => s + 1), 1000);
         return () => clearInterval(timer);
     }, [pendingText]);
-
-    useEffect(() => {
-        if (sessions.data && sessions.data.length > 0 && !selectedSession && !isNewChat) {
-            setSelectedSession(sessions.data[0].id);
-        }
-    }, [sessions.data, isNewChat]);
 
     const handleSend = async () => {
         if (!inputText.trim()) return;
