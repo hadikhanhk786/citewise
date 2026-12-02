@@ -16,6 +16,8 @@ interface ToastContextType {
 
 const ToastContext = createContext<ToastContextType>({ addToast: () => { } });
 
+// Hook is co-located with its provider on purpose.
+// eslint-disable-next-line react-refresh/only-export-components
 export const useToast = () => useContext(ToastContext);
 
 const icons: Record<ToastVariant, React.ReactNode> = {
