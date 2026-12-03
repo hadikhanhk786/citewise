@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
     Search, Plus, Send, Paperclip, ChevronDown, ChevronRight,
-    FileText, ToggleLeft, ToggleRight, MessageSquare, FileType, Hash, Filter, X, Download
+    FileText, ToggleLeft, ToggleRight, MessageSquare, FileType, Hash, Filter, X, Download, Copy
 } from 'lucide-react';
 import { Badge, Button, Skeleton } from '../components/ui';
 import { useChatSessions, useChatMessages, useSendMessage, useCreateChatSession, usePdfSources } from '../hooks/useApi';
@@ -14,6 +14,7 @@ import { parseApiError } from '../lib/errors';
 import { ChatChart } from '../components/ChatChart';
 import { parseChartSpec } from '../lib/chartSpec';
 import { printAnswer } from '../lib/printAnswer';
+import { answerWithCitations } from '../lib/copyAnswer';
 import './ChatPage.css';
 
 // Answers may contain a ```chart block (models sometimes label it ```json);
@@ -321,6 +322,18 @@ export const ChatPage: React.FC = () => {
                                         )}
                                     </div>
                                     <span className="message-time">{msg.timestamp}</span>
+                                    {msg.role === 'assistant' && (
+                                        <button
+                                            className="citations-toggle"
+                                            onClick={() => {
+                                                navigator.clipboard.writeText(answerWithCitations(msg.content, msg.citations || []))
+                                                    .then(() => toast.addToast('Answer copied', 'success'))
+                                                    .catch(() => toast.addToast('Could not copy', 'error'));
+                                            }}
+                                        >
+                                            <Copy size={14} /> Copy
+                                        </button>
+                                    )}
                                     {msg.role === 'assistant' && (
                                         <button
                                             className="citations-toggle"

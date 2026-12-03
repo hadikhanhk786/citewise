@@ -62,7 +62,8 @@
      `kaggle/sft-data/build_notebook.py` that downloads it (SERVER + TOKEN already in the notebook) and chunks it
      like the other sources. Document it in kaggle/sft-data.
 - Python tests can't be collected offline without a tiktoken stub (see above); test_chunking.py TestChunkTranscript errors under a stub (look into it)
-- Delete a source, rename a chat, copy answer with citations
+- [x] Copy answer with citations (Copy button on assistant messages)
+- Rename a chat (server PATCH /chat/sessions/:id + UI); delete source already exists
 - Click a citation to open the PDF at that page
 - Short local-setup guide
 - Python deps: `psycopg-binary==3.1.18` pin fails to install, `sqlalchemy==2.0.28` pin breaks collection on Python 3.13 (use 3.11 + a tiktoken stub offline)
