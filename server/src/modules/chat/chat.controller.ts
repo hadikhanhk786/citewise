@@ -22,6 +22,15 @@ export const chatController = {
     }
   },
 
+  renameSession: async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const session = await chatService.renameSession(req.params.id as string, req.user!.id, req.body.title);
+      res.json(session);
+    } catch (error) {
+      next(error);
+    }
+  },
+
   getMessages: async (req: Request, res: Response, next: NextFunction) => {
       try {
           const { id } = req.params;

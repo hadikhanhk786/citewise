@@ -27,6 +27,14 @@ export const chatService = {
     });
   },
 
+  async renameSession(sessionId: string, userId: string, title: string) {
+    const session = await prisma.chatSession.findUnique({ where: { id: sessionId } });
+    if (!session || session.userId !== userId) {
+      throw new AppError(ERROR_CODES.NOT_FOUND, { message: 'Session not found', statusCode: 404 });
+    }
+    return prisma.chatSession.update({ where: { id: sessionId }, data: { title: title.trim() } });
+  },
+
   async getSessionMessages(sessionId: string, userId: string) {
     const session = await prisma.chatSession.findUnique({
       where: { id: sessionId },

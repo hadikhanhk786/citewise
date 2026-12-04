@@ -13,6 +13,7 @@ jest.mock('../lib/prisma', () => ({
       create: jest.fn(),
       findMany: jest.fn(),
       findUnique: jest.fn(),
+      update: jest.fn(),
     },
     chatMessage: {
       create: jest.fn(),
@@ -356,5 +357,32 @@ describe('GET /api/chat/sessions/:id/messages', () => {
     );
 
     expect(res.status).toBe(404);
+  });
+});
+
+describe('PATCH /api/chat/sessions/:id', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockAuthAndWorkspace();
+  });
+
+  it('renames the session', async () => {
+    (prisma.chatSession.findUnique as jest.Mock).mockResolvedValue({ id: SESSION_ID, userId: 'user-1' });
+    (prisma.chatSession.update as jest.Mock).mockResolvedValue({ id: SESSION_ID, title: 'Biology' });
+    const res = await authed(request(app).patch(`/api/chat/sessions/${SESSION_ID}`)).send({ title: ' Biology ' });
+    expect(res.status).toBe(200);
+    expect(prisma.chatSession.update).toHaveBeenCalledWith({ where: { id: SESSION_ID }, data: { title: 'Biology' } });
+  });
+
+  it('returns 404 for another user\'s session', async () => {
+    (prisma.chatSession.findUnique as jest.Mock).mockResolvedValue({ id: SESSION_ID, userId: 'other' });
+    const res = await authed(request(app).patch(`/api/chat/sessions/${SESSION_ID}`)).send({ title: 'x' });
+    expect(res.status).toBe(404);
+    expect(prisma.chatSession.update).not.toHaveBeenCalled();
+  });
+
+  it('returns 422 for an empty title', async () => {
+    const res = await authed(request(app).patch(`/api/chat/sessions/${SESSION_ID}`)).send({ title: '  ' });
+    expect(res.status).toBe(422);
   });
 });
