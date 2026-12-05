@@ -131,6 +131,10 @@ npm install
 npm run dev                     # http://localhost:5173
 ```
 
+The UI calls the API at `http://localhost:3000/api` by default; set `VITE_API_URL` to change it.
+
+**Quick check:** open http://localhost:5173, register, create a workspace, upload a PDF, then ask a question in Chat. Answers should cite the PDF page.
+
 ---
 
 ## Key API endpoints
@@ -176,8 +180,8 @@ Example grounded answer:
 ## Testing
 
 ```bash
-# Node API (fully mocked: no DB or AI service needed)
-cd server && npm test
+# Node API (mocked: no running DB or AI service needed, but these env vars must be set)
+cd server && DATABASE_URL=postgresql://u:p@localhost:5432/db JWT_SECRET=test PY_AI_BASE_URL=http://localhost:8000 npm test
 
 # Python AI service
 cd python-service

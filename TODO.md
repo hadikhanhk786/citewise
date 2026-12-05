@@ -15,7 +15,7 @@
 ## Bugs
 - [x] chat send-message schema didn't validate `sourceIds` (now must be a list of UUIDs)
 - python-service/requirements.txt pins psycopg-binary 3.1.18 transitively (`psycopg[binary]==3.1.18`), which no longer installs on current Python indexes (found installing deps)
-- Server tests need DATABASE_URL, JWT_SECRET, PY_AI_BASE_URL env vars set (not documented for tests)
+- [x] Server tests need DATABASE_URL, JWT_SECRET, PY_AI_BASE_URL env vars set (now documented in README)
 - [x] lint: removed `any` in server analytics/auth/chat/sources services
 - [x] lint: ChatPage default session derived instead of setState in effect
 - [x] lint: root `npm run lint` passes (useToast/useAuth exports annotated)
@@ -64,6 +64,6 @@
 - Python tests can't be collected offline without a tiktoken stub (see above); test_chunking.py TestChunkTranscript errors under a stub (look into it)
 - [x] Copy answer with citations (Copy button on assistant messages)
 - [x] Rename a chat: server PATCH + UI (double-click a chat in the ChatPage list to rename)
-- Click a citation to open the PDF at that page
-- Short local-setup guide
+- Click a citation to open the PDF at that page (blocked: uploaded PDF files aren't stored or served, only chunks; needs a file store + GET route first)
+- [x] Short local-setup guide (README: env var for server tests, VITE_API_URL, quick check)
 - Python deps: `psycopg-binary==3.1.18` pin fails to install, `sqlalchemy==2.0.28` pin breaks collection on Python 3.13 (use 3.11 + a tiktoken stub offline)
