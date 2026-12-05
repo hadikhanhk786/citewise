@@ -13,6 +13,7 @@
 - [x] testing/fixtures: dropped YOUTUBE entries from chat-queries.json and sample-notes.md
 
 ## Bugs
+- [x] audited src/ API paths against server routes: all match (checked 2026-12-05); removed dead commented-out health route lines in app.ts
 - [x] chat send-message schema didn't validate `sourceIds` (now must be a list of UUIDs)
 - python-service/requirements.txt pins psycopg-binary 3.1.18 transitively (`psycopg[binary]==3.1.18`), which no longer installs on current Python indexes (found installing deps)
 - [x] Server tests need DATABASE_URL, JWT_SECRET, PY_AI_BASE_URL env vars set (now documented in README)

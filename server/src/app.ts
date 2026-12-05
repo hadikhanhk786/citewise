@@ -51,8 +51,6 @@ app.use('/api/chat', chatRoutes);
 app.use('/api/health', healthRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/library', libraryRoutes);
-// app.use('/api/health', healthRoutes);
-// app.use('/api/health', healthRoutes);
 
 // 404
 app.use((req, res) => {
