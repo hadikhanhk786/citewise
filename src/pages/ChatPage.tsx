@@ -6,7 +6,7 @@ import {
     FileText, ToggleLeft, ToggleRight, MessageSquare, FileType, Hash, Filter, X, Download, Copy
 } from 'lucide-react';
 import { Badge, Button, Skeleton } from '../components/ui';
-import { useChatSessions, useChatMessages, useSendMessage, useCreateChatSession, usePdfSources } from '../hooks/useApi';
+import { useChatSessions, useChatMessages, useSendMessage, useCreateChatSession, useRenameChatSession, usePdfSources } from '../hooks/useApi';
 import type { Citation } from '../lib/mock-data';
 import { useToast } from '../components/ui/Toast';
 import { useAuth } from '../context/AuthContext';
@@ -60,6 +60,15 @@ export const ChatPage: React.FC = () => {
     const messages = useChatMessages(selectedSession);
     const sendMutation = useSendMessage();
     const createSession = useCreateChatSession();
+    const renameSession = useRenameChatSession();
+
+    const handleRename = (id: string, current: string) => {
+        const title = window.prompt('Rename chat', current)?.trim();
+        if (!title || title === current) return;
+        renameSession.mutate({ id, title }, {
+            onError: (err) => toast.addToast(parseApiError(err).message, 'error'),
+        });
+    };
     const pdfSources = usePdfSources();
 
     // Close source picker when clicking outside
@@ -199,6 +208,8 @@ export const ChatPage: React.FC = () => {
                                 key={s.id}
                                 className={`session-item ${selectedSession === s.id ? 'session-active' : ''}`}
                                 onClick={() => { setSelectedSession(s.id); setActiveCitation(null); setShowSessions(false); }}
+                                onDoubleClick={() => handleRename(s.id, s.title)}
+                                title="Double-click to rename"
                             >
                                 <span className="session-item-title">{s.title}</span>
                                 <span className="session-item-meta">{s.updatedAt}</span>

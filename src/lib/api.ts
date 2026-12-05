@@ -153,6 +153,10 @@ export const fetchChatSessions = async (): Promise<ChatSession[]> => {
   }));
 };
 
+export const renameChatSession = async (id: string, title: string): Promise<void> => {
+  await apiClient.patch(`/chat/sessions/${id}`, { title });
+};
+
 export const createChatSession = async (title: string = 'New Chat'): Promise<ChatSession> => {
   const workspaceId = localStorage.getItem('workspaceId');
   const { data } = await apiClient.post('/chat/sessions', {

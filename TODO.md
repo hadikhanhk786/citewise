@@ -63,7 +63,7 @@
      like the other sources. Document it in kaggle/sft-data.
 - Python tests can't be collected offline without a tiktoken stub (see above); test_chunking.py TestChunkTranscript errors under a stub (look into it)
 - [x] Copy answer with citations (Copy button on assistant messages)
-- [ ] Rename a chat: server `PATCH /api/chat/sessions/:id {title}` done + tested; UI (rename in ChatPage session list) still open
+- [x] Rename a chat: server PATCH + UI (double-click a chat in the ChatPage list to rename)
 - Click a citation to open the PDF at that page
 - Short local-setup guide
 - Python deps: `psycopg-binary==3.1.18` pin fails to install, `sqlalchemy==2.0.28` pin breaks collection on Python 3.13 (use 3.11 + a tiktoken stub offline)
