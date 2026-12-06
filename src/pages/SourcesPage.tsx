@@ -157,6 +157,12 @@ export const SourcesPage: React.FC = () => {
 
                         {pdfSources.isLoading ? (
                             <SkeletonTable rows={4} cols={5} />
+                        ) : pdfSources.isError ? (
+                            <div className="error-banner" role="alert">
+                                <AlertTriangle size={16} />
+                                <span>Could not load sources.</span>
+                                <Button variant="secondary" size="sm" onClick={() => pdfSources.refetch()}>Retry</Button>
+                            </div>
                         ) : (
                             <DataTable
                                 columns={pdfColumns}
@@ -198,6 +204,12 @@ export const SourcesPage: React.FC = () => {
 
                         {noteSources.isLoading ? (
                             <SkeletonTable rows={4} cols={5} />
+                        ) : noteSources.isError ? (
+                            <div className="error-banner" role="alert">
+                                <AlertTriangle size={16} />
+                                <span>Could not load sources.</span>
+                                <Button variant="secondary" size="sm" onClick={() => noteSources.refetch()}>Retry</Button>
+                            </div>
                         ) : (
                             <DataTable
                                 columns={noteColumns}

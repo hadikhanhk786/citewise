@@ -68,3 +68,5 @@
 - Click a citation to open the PDF at that page (blocked: uploaded PDF files aren't stored or served, only chunks; needs a file store + GET route first)
 - [x] Short local-setup guide (README: env var for server tests, VITE_API_URL, quick check)
 - [x] Python deps: psycopg/sqlalchemy pins relaxed (tests still need network for tiktoken encodings)
+- [x] Sources page: error state with Retry when the PDF/notes list fails to load
+- Chat page: show an error state when the sessions/messages list fails to load
