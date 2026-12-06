@@ -15,7 +15,7 @@
 ## Bugs
 - [x] audited src/ API paths against server routes: all match (checked 2026-12-05); removed dead commented-out health route lines in app.ts
 - [x] chat send-message schema didn't validate `sourceIds` (now must be a list of UUIDs)
-- python-service/requirements.txt pins psycopg-binary 3.1.18 transitively (`psycopg[binary]==3.1.18`), which no longer installs on current Python indexes (found installing deps)
+- [x] python-service/requirements.txt: `psycopg[binary]` and `sqlalchemy` pins relaxed to ranges so deps install on current Python
 - [x] Server tests need DATABASE_URL, JWT_SECRET, PY_AI_BASE_URL env vars set (now documented in README)
 - [x] lint: removed `any` in server analytics/auth/chat/sources services
 - [x] lint: ChatPage default session derived instead of setState in effect
@@ -67,4 +67,4 @@
 - [x] Rename a chat: server PATCH + UI (double-click a chat in the ChatPage list to rename)
 - Click a citation to open the PDF at that page (blocked: uploaded PDF files aren't stored or served, only chunks; needs a file store + GET route first)
 - [x] Short local-setup guide (README: env var for server tests, VITE_API_URL, quick check)
-- Python deps: `psycopg-binary==3.1.18` pin fails to install, `sqlalchemy==2.0.28` pin breaks collection on Python 3.13 (use 3.11 + a tiktoken stub offline)
+- [x] Python deps: psycopg/sqlalchemy pins relaxed (tests still need network for tiktoken encodings)
