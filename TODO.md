@@ -69,4 +69,6 @@
 - [x] Short local-setup guide (README: env var for server tests, VITE_API_URL, quick check)
 - [x] Python deps: psycopg/sqlalchemy pins relaxed (tests still need network for tiktoken encodings)
 - [x] Sources page: error state with Retry when the PDF/notes list fails to load
-- Chat page: show an error state when the sessions/messages list fails to load
+- [x] Chat page: error state with Retry when the sessions/messages list fails to load
+- Sources: delete a source from the list (check whether the UI already has it)
+- Chat page: empty-thread hint when a chat has no messages yet

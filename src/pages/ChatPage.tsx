@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
     Search, Plus, Send, Paperclip, ChevronDown, ChevronRight,
-    FileText, ToggleLeft, ToggleRight, MessageSquare, FileType, Hash, Filter, X, Download, Copy
+    FileText, ToggleLeft, ToggleRight, MessageSquare, FileType, Hash, Filter, X, Download, Copy, AlertTriangle
 } from 'lucide-react';
 import { Badge, Button, Skeleton } from '../components/ui';
 import { useChatSessions, useChatMessages, useSendMessage, useCreateChatSession, useRenameChatSession, usePdfSources } from '../hooks/useApi';
@@ -197,6 +197,12 @@ export const ChatPage: React.FC = () => {
                         <div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
                             <Skeleton count={5} height="48px" />
                         </div>
+                    ) : sessions.isError ? (
+                        <div className="error-banner" role="alert">
+                            <AlertTriangle size={16} />
+                            <span>Could not load chats.</span>
+                            <Button variant="secondary" size="sm" onClick={() => sessions.refetch()}>Retry</Button>
+                        </div>
                     ) : filteredSessions.length === 0 ? (
                         <div className="sessions-empty">
                             <MessageSquare size={24} />
@@ -315,6 +321,12 @@ export const ChatPage: React.FC = () => {
                     {messages.isLoading ? (
                         <div style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
                             <Skeleton count={3} height="80px" />
+                        </div>
+                    ) : messages.isError ? (
+                        <div className="error-banner" role="alert">
+                            <AlertTriangle size={16} />
+                            <span>Could not load messages.</span>
+                            <Button variant="secondary" size="sm" onClick={() => messages.refetch()}>Retry</Button>
                         </div>
                     ) : (
                         (messages.data || []).map((msg, i, all) => (
