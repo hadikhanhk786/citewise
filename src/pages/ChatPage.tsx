@@ -328,6 +328,10 @@ export const ChatPage: React.FC = () => {
                             <span>Could not load messages.</span>
                             <Button variant="secondary" size="sm" onClick={() => messages.refetch()}>Retry</Button>
                         </div>
+                    ) : (messages.data || []).length === 0 && !sendMutation.isPending ? (
+                        <div style={{ padding: 24, textAlign: 'center', color: 'var(--color-text-secondary)', fontSize: 'var(--text-sm)' }}>
+                            Ask a question about your PDFs and notes. Answers include page-level citations.
+                        </div>
                     ) : (
                         (messages.data || []).map((msg, i, all) => (
                             <div key={msg.id} className={`message message-${msg.role}`}>
