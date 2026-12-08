@@ -72,5 +72,6 @@
 - [x] Chat page: error state with Retry when the sessions/messages list fails to load
 - [x] Sources: delete a source from the list (already exists: trash button + confirm modal)
 - [x] Chat page: empty-thread hint when a chat has no messages yet
-- Chat: show a friendly message when the server returns a rate-limit/5xx on send
+- [x] Friendly message for 429/5xx responses without an error envelope (errors.ts)
+- Add a frontend test runner only if the owner approves (none today)
 - Sources page: show upload progress/failed-indexing status per row

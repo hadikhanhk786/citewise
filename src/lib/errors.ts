@@ -54,7 +54,13 @@ export function parseApiError(err: unknown): ApiError {
     if (env && env.code) {
       return { ...env, status: ax.response.status };
     }
-    const f = FALLBACK.UNKNOWN!;
+    const status = ax.response.status;
+    const f =
+      status === 429
+        ? { message: 'Too many requests.', hint: 'Please wait a moment and try again.' }
+        : status >= 500
+          ? FALLBACK.AI_SERVICE_DOWN!
+          : FALLBACK.UNKNOWN!;
     return {
       code: 'UNKNOWN',
       message: f.message,
