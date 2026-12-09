@@ -33,6 +33,8 @@
 
 - [x] README: documented optional env vars APP_URL, CORS_ORIGIN, LOG_LEVEL, JWT_EXPIRES_IN, GPU_TOKEN
 
+- [x] Notes list showed every indexed note as an error badge (API status READY vs UI 'synced'); mapped in api.ts. No regression test: no frontend test runner
+
 ## Features (keep simple)
 - [x] **Owner request, do first:** Invite UI. Make the Admin page "Invite Member" button work:
   - server: `POST /api/auth/invites` `{ email, days? }`, signed-in **ADMIN only** (use middleware/rbac.ts),
@@ -77,4 +79,4 @@
 - [x] Chat page: empty-thread hint when a chat has no messages yet
 - [x] Friendly message for 429/5xx responses without an error envelope (errors.ts)
 - Add a frontend test runner only if the owner approves (none today)
-- Sources page: show upload progress/failed-indexing status per row
+- Sources page: show upload progress per row (status badge and error reason already exist)

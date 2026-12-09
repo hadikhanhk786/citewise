@@ -114,7 +114,8 @@ export const fetchNoteSources = async (): Promise<NoteSource[]> => {
       folder: 'General',
       tag: 'Note',
       updatedAt: s.updatedAt || s.createdAt || '',
-      status: (s.status || 'INDEXING').toLowerCase() as NoteSource['status'],
+      // the API says READY; the notes table badge expects 'synced'
+      status: s.status === 'READY' ? 'synced' : ((s.status || 'INDEXING').toLowerCase() as NoteSource['status']),
   }));
 };
 
