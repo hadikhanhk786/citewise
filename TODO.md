@@ -31,6 +31,8 @@
 
 - [x] upload filter rejected bad file types with code INTERNAL_SERVER_ERROR (now BAD_REQUEST); lint any removed there
 
+- [x] README: documented optional env vars APP_URL, CORS_ORIGIN, LOG_LEVEL, JWT_EXPIRES_IN, GPU_TOKEN
+
 ## Features (keep simple)
 - [x] **Owner request, do first:** Invite UI. Make the Admin page "Invite Member" button work:
   - server: `POST /api/auth/invites` `{ email, days? }`, signed-in **ADMIN only** (use middleware/rbac.ts),

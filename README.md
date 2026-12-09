@@ -120,6 +120,8 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 cd server
 npm install
 # create server/.env with DATABASE_URL, JWT_SECRET, PY_AI_BASE_URL=http://localhost:8000
+# optional: APP_URL (base of generated invite links), CORS_ORIGIN, LOG_LEVEL, JWT_EXPIRES_IN
+# python-service: GPU_TOKEN (bearer token for GET /library/export, export is disabled if unset)
 npx prisma migrate deploy && npx prisma generate
 npm run dev
 ```
