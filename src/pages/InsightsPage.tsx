@@ -146,7 +146,7 @@ export const InsightsPage: React.FC = () => {
                             <Badge variant="success"><ThumbsUp size={10} /> Helpful</Badge>
                             <span className="comment-time">10:31 AM</span>
                         </div>
-                        <p className="comment-text">"Great explanation of attention mechanisms, very clear with the video citations."</p>
+                        <p className="comment-text">"Great explanation of attention mechanisms, very clear with the page citations."</p>
                     </div>
                     <div className="feedback-comment">
                         <div className="comment-header">

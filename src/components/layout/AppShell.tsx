@@ -100,7 +100,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, healthStatus = 'he
                         <Search size={16} className="topbar-search-icon" />
                         <input
                             type="text"
-                            placeholder="Search notes + videos + chats…"
+                            placeholder="Search PDFs + notes + chats…"
                             className="topbar-search-input"
                             aria-label="Global search"
                         />

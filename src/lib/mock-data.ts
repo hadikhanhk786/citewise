@@ -90,7 +90,7 @@ export const mockChatSessions: ChatSession[] = [
   { id: 's1', title: 'How do transformers handle attention?', lastMessage: 'The self-attention mechanism...', updatedAt: '2026-02-16 10:32', messageCount: 8 },
   { id: 's2', title: 'Compare RAG vs fine-tuning', lastMessage: 'RAG is better suited for...', updatedAt: '2026-02-15 16:45', messageCount: 12 },
   { id: 's3', title: 'Summarize my Q1 product notes', lastMessage: 'Based on your notes, the key...', updatedAt: '2026-02-14 09:20', messageCount: 4 },
-  { id: 's4', title: 'Vector DB performance benchmarks', lastMessage: 'According to the video...', updatedAt: '2026-02-13 14:10', messageCount: 6 },
+  { id: 's4', title: 'Vector DB performance benchmarks', lastMessage: 'According to the paper...', updatedAt: '2026-02-13 14:10', messageCount: 6 },
 ];
 
 export const mockChatMessages: ChatMessage[] = [
@@ -121,11 +121,11 @@ export const mockDashboardKPIs: DashboardKPI[] = [
 ];
 
 export const mockActivityItems: ActivityItem[] = [
-  { id: 'a1', type: 'indexed', description: 'Indexed "Intro to Transformers" video', timestamp: '2 min ago' },
+  { id: 'a1', type: 'indexed', description: 'Indexed "Intro to Transformers" PDF', timestamp: '2 min ago' },
   { id: 'a2', type: 'chat', description: 'New chat: "How do transformers handle attention?"', timestamp: '15 min ago' },
   { id: 'a3', type: 'upload', description: 'Uploaded "ML System Design Notes"', timestamp: '1 hour ago' },
-  { id: 'a4', type: 'error', description: 'Failed to fetch transcript for "Vector DBs Explained"', timestamp: '2 hours ago' },
-  { id: 'a5', type: 'indexed', description: 'Re-indexed "Fine-tuning LLMs" video', timestamp: '3 hours ago' },
+  { id: 'a4', type: 'error', description: 'Failed to index "Vector DBs Explained"', timestamp: '2 hours ago' },
+  { id: 'a5', type: 'indexed', description: 'Indexed "Fine-tuning LLMs" PDF', timestamp: '3 hours ago' },
   { id: 'a6', type: 'chat', description: 'Chat: "Compare RAG vs fine-tuning"', timestamp: '5 hours ago' },
 ];
 

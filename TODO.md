@@ -25,6 +25,7 @@
 - [x] removed unused vars in chat.service.ts and middleware/auth.ts (lint)
 - [x] ChatPage toggleCitation used a ternary as a statement (lint no-unused-expressions)
 - [x] mock-data audit log still mentioned youtube
+- [x] UI copy still said videos/transcripts (search placeholder, mock data, insights comment)
 - python tests can't be collected offline: need DATABASE_URL + OPENAI_API_KEY env vars and tiktoken downloads encodings at import (also sqlalchemy==2.0.28 pin breaks on newer Python typing)
 - python tests using tiktoken need network to download encodings (fail offline)
 
