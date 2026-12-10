@@ -36,6 +36,7 @@
 - [x] Notes list showed every indexed note as an error badge (API status READY vs UI 'synced'); mapped in api.ts. No regression test: no frontend test runner
 
 ## Features (keep simple)
+- [x] Sources > Notes upload zone was a dead button; now uploads .md/.txt via /sources/notes/upload
 - [x] **Owner request, do first:** Invite UI. Make the Admin page "Invite Member" button work:
   - server: `POST /api/auth/invites` `{ email, days? }`, signed-in **ADMIN only** (use middleware/rbac.ts),
     returns `{ link }` built with `createInvite()` from `server/src/lib/invite.ts` (same format as

@@ -5,7 +5,7 @@ import { Tabs, Button, Badge, DataTable, ConfirmModal, SkeletonTable, ProgressBa
 import type { Tab, Column } from '../components/ui';
 import { useToast } from '../components/ui/Toast';
 import {
-    useNoteSources, usePdfSources, useUploadPdf,
+    useNoteSources, usePdfSources, useUploadPdf, useUploadNotes,
     useDeleteSource, useSyncNotes,
 } from '../hooks/useApi';
 import type { NoteSource, PdfSource } from '../lib/mock-data';
@@ -26,6 +26,8 @@ export const SourcesPage: React.FC = () => {
     const pdfSources = usePdfSources();
     const noteSources = useNoteSources();
     const uploadPdfMutation = useUploadPdf();
+    const uploadNotesMutation = useUploadNotes();
+    const notesFileInputRef = useRef<HTMLInputElement>(null);
     const deleteMutation = useDeleteSource();
     const syncMutation = useSyncNotes();
     const pdfFileInputRef = useRef<HTMLInputElement>(null);
@@ -54,6 +56,20 @@ export const SourcesPage: React.FC = () => {
             const err = parseApiError(e);
             setErrorBanner(`${err.message}${err.hint ? ` ${err.hint}` : ''}`);
             toast.addToast(err.message, 'error');
+        }
+    };
+
+    const handleNotesUpload = async (file: File) => {
+        const name = file.name.toLowerCase();
+        if (!name.endsWith('.md') && !name.endsWith('.txt')) {
+            toast.addToast('Only .md and .txt files are supported here', 'error');
+            return;
+        }
+        try {
+            await uploadNotesMutation.mutateAsync(file);
+            toast.addToast(`Uploaded "${file.name}"`, 'success');
+        } catch (e) {
+            toast.addToast(parseApiError(e).message, 'error');
         }
     };
 
@@ -183,10 +199,32 @@ export const SourcesPage: React.FC = () => {
                 {activeTab === 'notes' && (
                     <div className="tab-panel">
                         <div className="notes-top-row">
-                            <div className="upload-zone">
+                            <div
+                                className="upload-zone"
+                                onClick={() => notesFileInputRef.current?.click()}
+                                onDragOver={(e) => { e.preventDefault(); }}
+                                onDrop={(e) => {
+                                    e.preventDefault();
+                                    const f = e.dataTransfer.files?.[0];
+                                    if (f) handleNotesUpload(f);
+                                }}
+                                role="button"
+                                tabIndex={0}
+                            >
                                 <Upload size={24} />
                                 <p>Drag & drop files here, or <strong>click to upload</strong></p>
                                 <span className="upload-hint">Supports .md, .txt</span>
+                                <input
+                                    type="file"
+                                    accept=".md,.txt,text/markdown,text/plain"
+                                    ref={notesFileInputRef}
+                                    style={{ display: 'none' }}
+                                    onChange={(e) => {
+                                        const f = e.target.files?.[0];
+                                        if (f) handleNotesUpload(f);
+                                        e.target.value = '';
+                                    }}
+                                />
                             </div>
                             <button className="notion-connect">
                                 <PlugZap size={18} />
