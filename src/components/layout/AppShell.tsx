@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom';
 
 import {
     LayoutDashboard, FolderOpen, MessageSquare, BarChart3, Shield,
-    Search, Plus, Bell, ChevronDown, Settings, LogOut, Activity, Menu
+    Search, Plus, Bell, ChevronDown, LogOut, Activity, Menu
 } from 'lucide-react';
 import { Badge } from '../ui';
 import { useAuth } from '../../context/AuthContext';
@@ -77,9 +77,6 @@ export const AppShell: React.FC<AppShellProps> = ({ children, healthStatus = 'he
                         </button>
                         {userMenuOpen && (
                             <div className="user-dropdown" role="menu">
-                                <button className="user-dropdown-item" role="menuitem">
-                                    <Settings size={14} /> Settings
-                                </button>
                                 <button className="user-dropdown-item user-dropdown-danger" role="menuitem" onClick={logout}>
                                     <LogOut size={14} /> Logout
                                 </button>

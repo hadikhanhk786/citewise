@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, isValidElement } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
-    Search, Plus, Send, Paperclip, ChevronDown, ChevronRight,
+    Search, Plus, Send, ChevronDown, ChevronRight,
     FileText, ToggleLeft, ToggleRight, MessageSquare, FileType, Hash, Filter, X, Download, Copy, AlertTriangle
 } from 'lucide-react';
 import { Badge, Button, Skeleton } from '../components/ui';
@@ -431,7 +431,6 @@ export const ChatPage: React.FC = () => {
                 </div>
 
                 <div className="thread-input">
-                    <button className="attach-btn" aria-label="Attach file"><Paperclip size={16} /></button>
                     <textarea
                         className="message-input"
                         placeholder="Ask a question…"

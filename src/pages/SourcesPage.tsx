@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { FileText, RefreshCw, Trash2, Upload, PlugZap, AlertTriangle, FileType } from 'lucide-react';
+import { FileText, RefreshCw, Trash2, Upload, AlertTriangle, FileType } from 'lucide-react';
 import { PageHeader } from '../components/layout';
 import { Tabs, Button, Badge, DataTable, ConfirmModal, SkeletonTable, ProgressBar } from '../components/ui';
 import type { Tab, Column } from '../components/ui';
@@ -226,10 +226,6 @@ export const SourcesPage: React.FC = () => {
                                     }}
                                 />
                             </div>
-                            <button className="notion-connect">
-                                <PlugZap size={18} />
-                                Connect Notion
-                            </button>
                         </div>
 
                         <div className="sync-row">
@@ -257,7 +253,7 @@ export const SourcesPage: React.FC = () => {
                                     <div className="empty-state">
                                         <FileText size={40} />
                                         <h3>No notes imported yet</h3>
-                                        <p>Upload files or connect Notion to get started</p>
+                                        <p>Upload .md or .txt files to get started</p>
                                     </div>
                                 }
                             />
