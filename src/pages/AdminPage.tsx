@@ -194,7 +194,6 @@ export const AdminPage: React.FC = () => {
                         <Key size={18} />
                         <h3>API Keys</h3>
                     </div>
-                    <Button variant="secondary" size="sm" icon={<Key size={14} />}>Generate New Key</Button>
                 </div>
                 {apiKeys.isLoading ? <SkeletonTable rows={2} cols={5} /> : (
                     <DataTable columns={keyColumns} data={apiKeys.data || []} keyField="id" />
