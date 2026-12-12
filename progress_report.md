@@ -35,7 +35,7 @@ An AI-powered learning assistant with a React frontend, Node.js/Express backend,
 - [x] Helmet security headers
 
 ### Python RAG Service (FastAPI)
-- [x] YouTube transcript ingestion + chunking + embedding
+- [x] YouTube transcript ingestion (removed; see TODO.md)
 - [x] Notes (markdown) ingestion
 - [x] RAG chat with pgvector similarity search
 - [x] Multi-provider support (OpenAI + Gemini)
