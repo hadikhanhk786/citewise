@@ -1,5 +1,5 @@
 """
-Tests for the Chunker service — text splitting and transcript chunking.
+Tests for the Chunker service — text splitting and PDF page chunking.
 """
 import pytest
 from app.services.chunking import Chunker
@@ -47,54 +47,6 @@ class TestSplitText:
         # All chunks should have non-empty content
         for chunk in chunks:
             assert len(chunk.strip()) > 0
-
-
-# ── chunk_transcript ────────────────────────────────────────────────────
-
-class TestChunkTranscript:
-    def test_basic_transcript_chunking(self, large_chunker, sample_transcript):
-        chunks = large_chunker.chunk_transcript(sample_transcript)
-        assert len(chunks) >= 1
-
-        for chunk in chunks:
-            assert "text" in chunk
-            assert "start" in chunk
-            assert "end" in chunk
-            assert chunk["start"] >= 0
-            assert chunk["end"] >= chunk["start"]
-
-    def test_timestamps_are_preserved(self, large_chunker, sample_transcript):
-        chunks = large_chunker.chunk_transcript(sample_transcript)
-        # First chunk should start at 0.0 (the first segment's start)
-        assert chunks[0]["start"] == 0.0
-
-    def test_small_chunk_size_splits_more(self, sample_transcript):
-        small = Chunker(chunk_size=20, chunk_overlap=0)
-        large = Chunker(chunk_size=500, chunk_overlap=0)
-        small_chunks = small.chunk_transcript(sample_transcript)
-        large_chunks = large.chunk_transcript(sample_transcript)
-        assert len(small_chunks) >= len(large_chunks)
-
-    def test_empty_transcript(self, large_chunker):
-        chunks = large_chunker.chunk_transcript([])
-        assert chunks == []
-
-    def test_single_segment_transcript(self, large_chunker):
-        transcript = [{"text": "Hello world", "start": 0.0, "duration": 2.0}]
-        chunks = large_chunker.chunk_transcript(transcript)
-        assert len(chunks) == 1
-        assert chunks[0]["text"] == "Hello world"
-        assert chunks[0]["start"] == 0.0
-        assert chunks[0]["end"] == 2.0
-
-    def test_chunk_text_is_joined_segments(self, large_chunker):
-        transcript = [
-            {"text": "Hello", "start": 0.0, "duration": 1.0},
-            {"text": "world", "start": 1.0, "duration": 1.0},
-        ]
-        chunks = large_chunker.chunk_transcript(transcript)
-        assert len(chunks) == 1
-        assert chunks[0]["text"] == "Hello world"
 
 
 # ── chunk_pdf_pages ─────────────────────────────────────────────────────

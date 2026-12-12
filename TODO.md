@@ -69,7 +69,8 @@
      protected by `Authorization: Bearer <GPU_TOKEN>`; Caddy route `/library/export` -> rag; then add a source to
      `kaggle/sft-data/build_notebook.py` that downloads it (SERVER + TOKEN already in the notebook) and chunks it
      like the other sources. Document it in kaggle/sft-data.
-- Python tests can't be collected offline without a tiktoken stub (see above); test_chunking.py TestChunkTranscript errors under a stub (look into it)
+- Python tests can't be collected offline without a tiktoken stub (see above)
+- [x] python-service: removed dead YouTube-era `Chunker.chunk_transcript` and its tests (its fixture never existed, so they errored)
 - [x] Copy answer with citations (Copy button on assistant messages)
 - [x] Rename a chat: server PATCH + UI (double-click a chat in the ChatPage list to rename)
 - Click a citation to open the PDF at that page (blocked: uploaded PDF files aren't stored or served, only chunks; needs a file store + GET route first)
