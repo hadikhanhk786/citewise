@@ -81,5 +81,7 @@
 - [x] Sources: delete a source from the list (already exists: trash button + confirm modal)
 - [x] Chat page: empty-thread hint when a chat has no messages yet
 - [x] Friendly message for 429/5xx responses without an error envelope (errors.ts)
+- [x] Sources > Notes: removed hardcoded fake 'Last sync: 5 min ago' and fixed 75% progress bar
+- Sources > PDF upload shows a fixed 50% bar while pending (indeterminate would be more honest)
 - Add a frontend test runner only if the owner approves (none today)
 - Sources page: show upload progress per row (status badge and error reason already exist)

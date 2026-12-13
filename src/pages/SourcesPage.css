@@ -82,7 +82,6 @@
   gap: var(--space-4);
   margin-bottom: var(--space-6);
 }
-.sync-timestamp { font-size: var(--text-xs); color: var(--color-text-tertiary); }
 .sync-row .progress-wrapper { flex: 1; max-width: 200px; }
 
 .row-actions { display: flex; gap: var(--space-1); }

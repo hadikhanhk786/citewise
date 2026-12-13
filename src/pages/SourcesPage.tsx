@@ -232,8 +232,6 @@ export const SourcesPage: React.FC = () => {
                             <Button variant="secondary" onClick={handleSync} loading={syncMutation.isPending} icon={<RefreshCw size={14} />} size="sm">
                                 Sync Notes
                             </Button>
-                            <span className="sync-timestamp">Last sync: 5 min ago</span>
-                            <ProgressBar value={75} label="Indexing progress" size="sm" />
                         </div>
 
                         {noteSources.isLoading ? (
