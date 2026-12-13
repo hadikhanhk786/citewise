@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { FileText, RefreshCw, Trash2, Upload, AlertTriangle, FileType } from 'lucide-react';
 import { PageHeader } from '../components/layout';
-import { Tabs, Button, Badge, DataTable, ConfirmModal, SkeletonTable, ProgressBar } from '../components/ui';
+import { Tabs, Button, Badge, DataTable, ConfirmModal, SkeletonTable } from '../components/ui';
 import type { Tab, Column } from '../components/ui';
 import { useToast } from '../components/ui/Toast';
 import {
@@ -168,7 +168,7 @@ export const SourcesPage: React.FC = () => {
                         </div>
 
                         {uploadPdfMutation.isPending && (
-                            <ProgressBar value={50} label="Uploading PDF…" size="sm" />
+                            <span className="upload-hint" role="status">Uploading and indexing PDF…</span>
                         )}
 
                         {pdfSources.isLoading ? (
