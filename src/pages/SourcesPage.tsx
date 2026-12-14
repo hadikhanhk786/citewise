@@ -75,10 +75,11 @@ export const SourcesPage: React.FC = () => {
 
     const handleSync = async () => {
         try {
-            await syncMutation.mutateAsync();
-            toast.addToast('Notes synced successfully', 'success');
+            // The server only counts indexed notes; this refreshes the list, it does not re-read files.
+            const { synced } = await syncMutation.mutateAsync();
+            toast.addToast(`Notes list refreshed: ${synced} indexed`, 'success');
         } catch {
-            toast.addToast('Sync failed', 'error');
+            toast.addToast('Could not refresh notes', 'error');
         }
     };
 
