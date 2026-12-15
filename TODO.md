@@ -85,4 +85,6 @@
 - [x] Sources > PDF upload: replaced fake fixed 50% bar with a plain 'Uploading and indexing PDF…' status line
 - Add a frontend test runner only if the owner approves (none today)
 - [x] Sources > Notes: 'Sync Notes' toast claimed a sync but the server only counts indexed notes; toast now says 'Notes list refreshed: N indexed'
+- [x] Admin page: error state with Retry when the members list fails to load
+- Admin page: same error state for the Training Library and API Keys lists
 - Sources page: show upload progress per row (status badge and error reason already exist)

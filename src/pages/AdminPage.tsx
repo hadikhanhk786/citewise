@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { UserPlus, Copy, RefreshCw, Download, Trash2, Key, Shield, Clock, BookOpen } from 'lucide-react';
+import { UserPlus, Copy, RefreshCw, Download, Trash2, Key, Shield, Clock, BookOpen, AlertTriangle } from 'lucide-react';
 import { PageHeader } from '../components/layout';
 import { Button, Badge, DataTable, ConfirmModal, Modal, Input, SkeletonTable } from '../components/ui';
 import type { Column } from '../components/ui';
@@ -155,7 +155,13 @@ export const AdminPage: React.FC = () => {
                     </div>
                     <Button variant="secondary" size="sm" icon={<UserPlus size={14} />} onClick={() => setInviteOpen(true)}>Invite Member</Button>
                 </div>
-                {users.isLoading ? <SkeletonTable rows={3} cols={3} /> : (
+                {users.isLoading ? <SkeletonTable rows={3} cols={3} /> : users.isError ? (
+                    <div className="error-banner" role="alert">
+                        <AlertTriangle size={16} />
+                        <span>Could not load members.</span>
+                        <Button variant="secondary" size="sm" onClick={() => users.refetch()}>Retry</Button>
+                    </div>
+                ) : (
                     <DataTable columns={userColumns} data={users.data || []} keyField="id" />
                 )}
             </section>
