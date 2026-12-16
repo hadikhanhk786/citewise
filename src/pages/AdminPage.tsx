@@ -19,6 +19,7 @@ export const AdminPage: React.FC = () => {
 
     const [library, setLibrary] = useState<LibraryItem[]>([]);
     const [libraryLoading, setLibraryLoading] = useState(true);
+    const [libraryError, setLibraryError] = useState(false);
     const [libraryUrl, setLibraryUrl] = useState('');
     const [libraryBusy, setLibraryBusy] = useState(false);
     const fileRef = useRef<HTMLInputElement>(null);
@@ -26,7 +27,9 @@ export const AdminPage: React.FC = () => {
     const loadLibrary = useCallback(async () => {
         try {
             setLibrary(await fetchLibrary());
+            setLibraryError(false);
         } catch (err) {
+            setLibraryError(true);
             toast.addToast(parseApiError(err).message, 'error');
         } finally {
             setLibraryLoading(false);
@@ -188,7 +191,13 @@ export const AdminPage: React.FC = () => {
                         onChange={e => { const f = e.target.files?.[0]; if (f) addToLibrary({ file: f }); }}
                     />
                 </div>
-                {libraryLoading ? <SkeletonTable rows={2} cols={4} /> : (
+                {libraryLoading ? <SkeletonTable rows={2} cols={4} /> : libraryError ? (
+                    <div className="error-banner" role="alert">
+                        <AlertTriangle size={16} />
+                        <span>Could not load the training library.</span>
+                        <Button variant="secondary" size="sm" onClick={() => loadLibrary()}>Retry</Button>
+                    </div>
+                ) : (
                     <DataTable columns={libraryColumns} data={library} keyField="sourceId" emptyState={<p className="retention-desc">Nothing added yet.</p>} />
                 )}
             </section>
@@ -201,7 +210,13 @@ export const AdminPage: React.FC = () => {
                         <h3>API Keys</h3>
                     </div>
                 </div>
-                {apiKeys.isLoading ? <SkeletonTable rows={2} cols={5} /> : (
+                {apiKeys.isLoading ? <SkeletonTable rows={2} cols={5} /> : apiKeys.isError ? (
+                    <div className="error-banner" role="alert">
+                        <AlertTriangle size={16} />
+                        <span>Could not load API keys.</span>
+                        <Button variant="secondary" size="sm" onClick={() => apiKeys.refetch()}>Retry</Button>
+                    </div>
+                ) : (
                     <DataTable columns={keyColumns} data={apiKeys.data || []} keyField="id" />
                 )}
             </section>

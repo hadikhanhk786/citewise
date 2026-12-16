@@ -86,5 +86,6 @@
 - Add a frontend test runner only if the owner approves (none today)
 - [x] Sources > Notes: 'Sync Notes' toast claimed a sync but the server only counts indexed notes; toast now says 'Notes list refreshed: N indexed'
 - [x] Admin page: error state with Retry when the members list fails to load
-- Admin page: same error state for the Training Library and API Keys lists
+- [x] Admin page: error state with Retry for the Training Library and API Keys lists
 - Sources page: show upload progress per row (status badge and error reason already exist)
+- Admin page: API Keys section has no create/revoke wiring check (verify the Delete key modal calls a real route)
