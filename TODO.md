@@ -83,6 +83,7 @@
 - [x] Friendly message for 429/5xx responses without an error envelope (errors.ts)
 - [x] Sources > Notes: removed hardcoded fake 'Last sync: 5 min ago' and fixed 75% progress bar
 - [x] Sources > PDF upload: replaced fake fixed 50% bar with a plain 'Uploading and indexing PDF…' status line
+- [x] Removed dead mock data arrays from src/lib/mock-data.ts (types remain; file could be renamed to types.ts)
 - Add a frontend test runner only if the owner approves (none today)
 - [x] Sources > Notes: 'Sync Notes' toast claimed a sync but the server only counts indexed notes; toast now says 'Notes list refreshed: N indexed'
 - [x] Admin page: error state with Retry when the members list fails to load
