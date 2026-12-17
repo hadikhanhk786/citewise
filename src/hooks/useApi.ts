@@ -132,8 +132,3 @@ export const useAdminUsers = () =>
     queryFn: api.fetchAdminUsers,
   });
 
-export const useApiKeys = () =>
-  useQuery({
-    queryKey: ['admin', 'apikeys'],
-    queryFn: api.fetchApiKeys,
-  });

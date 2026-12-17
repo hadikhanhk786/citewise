@@ -42,15 +42,6 @@
 .admin-user-name { font-size: var(--text-sm); font-weight: var(--font-medium); color: var(--color-text-primary); }
 .admin-user-email { font-size: var(--text-xs); color: var(--color-text-tertiary); }
 
-.masked-key {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  background: var(--color-bg-tertiary);
-  padding: 2px 8px;
-  border-radius: var(--radius-sm);
-  color: var(--color-text-secondary);
-}
-
 .row-actions { display: flex; gap: var(--space-1); }
 .row-action-btn {
   background: none;

@@ -88,4 +88,4 @@
 - [x] Admin page: error state with Retry when the members list fails to load
 - [x] Admin page: error state with Retry for the Training Library and API Keys lists
 - Sources page: show upload progress per row (status badge and error reason already exist)
-- Admin page: API Keys section has no create/revoke wiring check (verify the Delete key modal calls a real route)
+- [x] Admin page: removed the fake API Keys section (mock data, toast-only buttons, no server routes)

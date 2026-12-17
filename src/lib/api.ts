@@ -1,7 +1,7 @@
 import { apiClient } from './axios';
 import {
   type NoteSource, type PdfSource, type ChatSession, type ChatMessage,
-  type AdminUser, type ApiKey, type DashboardKPI, type ActivityItem,
+  type AdminUser, type DashboardKPI, type ActivityItem,
 } from './mock-data';
 
 export interface DashboardData {
@@ -241,7 +241,3 @@ export const fetchAdminUsers = async (): Promise<AdminUser[]> => {
   return data;
 };
 
-export const fetchApiKeys = async (): Promise<ApiKey[]> => {
-   const { mockApiKeys } = await import('./mock-data');
-   return mockApiKeys;
-};

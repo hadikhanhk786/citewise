@@ -70,14 +70,6 @@ export interface AdminUser {
   joined: string;
 }
 
-export interface ApiKey {
-  id: string;
-  name: string;
-  maskedKey: string;
-  createdAt: string;
-  lastUsed: string;
-}
-
 /* ===== Mock Data ===== */
 export const mockNoteSources: NoteSource[] = [
   { id: 'n1', title: 'ML System Design Notes', folder: 'Engineering', tag: 'ML', updatedAt: '2026-02-15', status: 'synced' },
@@ -170,7 +162,3 @@ export const mockAdminUsers: AdminUser[] = [
   { id: 'u3', name: 'Mike Johnson', email: 'mike@company.io', role: 'viewer', joined: '2026-02-20' },
 ];
 
-export const mockApiKeys: ApiKey[] = [
-  { id: 'k1', name: 'Production API', maskedKey: 'sk-****...7x2f', createdAt: '2026-01-15', lastUsed: '2 min ago' },
-  { id: 'k2', name: 'Development', maskedKey: 'sk-****...9a3b', createdAt: '2026-02-01', lastUsed: '1 day ago' },
-];

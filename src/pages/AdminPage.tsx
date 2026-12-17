@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { UserPlus, Copy, RefreshCw, Download, Trash2, Key, Shield, Clock, BookOpen, AlertTriangle } from 'lucide-react';
+import { UserPlus, Copy, Download, Trash2, Shield, Clock, BookOpen, AlertTriangle } from 'lucide-react';
 import { PageHeader } from '../components/layout';
-import { Button, Badge, DataTable, ConfirmModal, Modal, Input, SkeletonTable } from '../components/ui';
+import { Button, Badge, DataTable, Modal, Input, SkeletonTable } from '../components/ui';
 import type { Column } from '../components/ui';
 import { useToast } from '../components/ui/Toast';
-import { useAdminUsers, useApiKeys } from '../hooks/useApi';
-import type { AdminUser, ApiKey } from '../lib/mock-data';
+import { useAdminUsers } from '../hooks/useApi';
+import type { AdminUser } from '../lib/mock-data';
 import { createInviteLink, fetchLibrary, addLibraryItem, deleteLibraryItem, type LibraryItem } from '../lib/api';
 import { parseApiError } from '../lib/errors';
 import './AdminPage.css';
@@ -13,9 +13,7 @@ import './AdminPage.css';
 export const AdminPage: React.FC = () => {
     const toast = useToast();
     const users = useAdminUsers();
-    const apiKeys = useApiKeys();
     const [retentionDays, setRetentionDays] = useState(90);
-    const [deleteKeyModal, setDeleteKeyModal] = useState<{ open: boolean; id: string; name: string }>({ open: false, id: '', name: '' });
 
     const [library, setLibrary] = useState<LibraryItem[]>([]);
     const [libraryLoading, setLibraryLoading] = useState(true);
@@ -123,28 +121,6 @@ export const AdminPage: React.FC = () => {
         { key: 'joined', header: 'Joined', width: '120px' },
     ];
 
-    const keyColumns: Column<ApiKey>[] = [
-        { key: 'name', header: 'Name', render: (r) => <span style={{ fontWeight: 500 }}>{r.name}</span> },
-        { key: 'maskedKey', header: 'Key', render: (r) => <code className="masked-key">{r.maskedKey}</code> },
-        { key: 'createdAt', header: 'Created', width: '110px' },
-        { key: 'lastUsed', header: 'Last Used', width: '110px' },
-        {
-            key: 'actions', header: '', width: '100px', render: (r) => (
-                <div className="row-actions">
-                    <button className="row-action-btn" title="Copy" onClick={() => toast.addToast('API key copied to clipboard', 'success')}>
-                        <Copy size={14} />
-                    </button>
-                    <button className="row-action-btn" title="Regenerate" onClick={() => toast.addToast('Key regenerated', 'info')}>
-                        <RefreshCw size={14} />
-                    </button>
-                    <button className="row-action-btn row-action-danger" title="Delete" onClick={() => setDeleteKeyModal({ open: true, id: r.id, name: r.name })}>
-                        <Trash2 size={14} />
-                    </button>
-                </div>
-            )
-        },
-    ];
-
     return (
         <div className="admin-page">
             <PageHeader title="Admin" subtitle="Manage users, API keys, and data policies" />
@@ -199,25 +175,6 @@ export const AdminPage: React.FC = () => {
                     </div>
                 ) : (
                     <DataTable columns={libraryColumns} data={library} keyField="sourceId" emptyState={<p className="retention-desc">Nothing added yet.</p>} />
-                )}
-            </section>
-
-            {/* API Keys */}
-            <section className="admin-section">
-                <div className="section-header">
-                    <div className="section-header-text">
-                        <Key size={18} />
-                        <h3>API Keys</h3>
-                    </div>
-                </div>
-                {apiKeys.isLoading ? <SkeletonTable rows={2} cols={5} /> : apiKeys.isError ? (
-                    <div className="error-banner" role="alert">
-                        <AlertTriangle size={16} />
-                        <span>Could not load API keys.</span>
-                        <Button variant="secondary" size="sm" onClick={() => apiKeys.refetch()}>Retry</Button>
-                    </div>
-                ) : (
-                    <DataTable columns={keyColumns} data={apiKeys.data || []} keyField="id" />
                 )}
             </section>
 
@@ -281,16 +238,6 @@ export const AdminPage: React.FC = () => {
                     </div>
                 )}
             </Modal>
-
-            <ConfirmModal
-                open={deleteKeyModal.open}
-                onClose={() => setDeleteKeyModal({ open: false, id: '', name: '' })}
-                onConfirm={() => { toast.addToast(`Deleted key "${deleteKeyModal.name}"`, 'success'); setDeleteKeyModal({ open: false, id: '', name: '' }); }}
-                title="Delete API Key"
-                message={`Are you sure you want to delete "${deleteKeyModal.name}"? This cannot be undone.`}
-                confirmLabel="Delete Key"
-                variant="danger"
-            />
         </div>
     );
 };
