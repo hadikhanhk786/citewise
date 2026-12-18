@@ -2,7 +2,7 @@ import { apiClient } from './axios';
 import {
   type NoteSource, type PdfSource, type ChatSession, type ChatMessage,
   type AdminUser, type DashboardKPI, type ActivityItem,
-} from './mock-data';
+} from './types';
 
 export interface DashboardData {
   kpis: DashboardKPI[];

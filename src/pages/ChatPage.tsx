@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { Badge, Button, Skeleton } from '../components/ui';
 import { useChatSessions, useChatMessages, useSendMessage, useCreateChatSession, useRenameChatSession, usePdfSources } from '../hooks/useApi';
-import type { Citation } from '../lib/mock-data';
+import type { Citation } from '../lib/types';
 import { useToast } from '../components/ui/Toast';
 import { useAuth } from '../context/AuthContext';
 import { parseApiError } from '../lib/errors';

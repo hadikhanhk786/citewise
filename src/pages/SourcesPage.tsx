@@ -8,7 +8,7 @@ import {
     useNoteSources, usePdfSources, useUploadPdf, useUploadNotes,
     useDeleteSource, useSyncNotes,
 } from '../hooks/useApi';
-import type { NoteSource, PdfSource } from '../lib/mock-data';
+import type { NoteSource, PdfSource } from '../lib/types';
 import { parseApiError } from '../lib/errors';
 import './SourcesPage.css';
 

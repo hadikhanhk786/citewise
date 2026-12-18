@@ -5,7 +5,7 @@ import { Button, Badge, DataTable, Modal, Input, SkeletonTable } from '../compon
 import type { Column } from '../components/ui';
 import { useToast } from '../components/ui/Toast';
 import { useAdminUsers } from '../hooks/useApi';
-import type { AdminUser } from '../lib/mock-data';
+import type { AdminUser } from '../lib/types';
 import { createInviteLink, fetchLibrary, addLibraryItem, deleteLibraryItem, type LibraryItem } from '../lib/api';
 import { parseApiError } from '../lib/errors';
 import './AdminPage.css';

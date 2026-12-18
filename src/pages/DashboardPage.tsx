@@ -5,7 +5,7 @@ import { PageHeader } from '../components/layout';
 import { Badge, DataTable, SkeletonCard } from '../components/ui';
 import type { Column } from '../components/ui';
 import { useDashboard } from '../hooks/useApi';
-import type { ActivityItem } from '../lib/mock-data';
+import type { ActivityItem } from '../lib/types';
 import './DashboardPage.css';
 
 const activityColumns: Column<ActivityItem>[] = [

@@ -1,4 +1,4 @@
-import type { Citation } from './mock-data';
+import type { Citation } from './types';
 
 /** Plain text of an answer followed by its sources, for the clipboard. */
 export const answerWithCitations = (content: string, citations: Citation[]): string => {

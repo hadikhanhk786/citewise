@@ -1,4 +1,4 @@
-import type { Citation } from './mock-data';
+import type { Citation } from './types';
 
 const escapeHtml = (s: string) =>
     s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
