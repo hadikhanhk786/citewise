@@ -34,6 +34,7 @@
 - [x] README: documented optional env vars APP_URL, CORS_ORIGIN, LOG_LEVEL, JWT_EXPIRES_IN, GPU_TOKEN
 
 - [x] Notes list showed every indexed note as an error badge (API status READY vs UI 'synced'); mapped in api.ts. No regression test: no frontend test runner
+- [x] python-service/.env.example: documented optional CHAT_PROVIDER, CHUNK_*, DEFAULT_TOP_K, SIMILARITY_THRESHOLD, MAX_SUMMARY_TOKENS, ALLOWED_ORIGINS, SEARXNG_URL
 
 ## Features (keep simple)
 - [x] Removed dead buttons (Connect Notion, chat Attach file, user-menu Settings); AdminPage 'Generate New Key' dead button removed too
