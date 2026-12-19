@@ -36,6 +36,9 @@
 - [x] Notes list showed every indexed note as an error badge (API status READY vs UI 'synced'); mapped in api.ts. No regression test: no frontend test runner
 - [x] python-service/.env.example: documented optional CHAT_PROVIDER, CHUNK_*, DEFAULT_TOP_K, SIMILARITY_THRESHOLD, MAX_SUMMARY_TOKENS, ALLOWED_ORIGINS, SEARXNG_URL
 
+- [x] test: deleting a source from another workspace returns 404 and doesn't delete (sources.test.ts)
+- [ ] deleteSource doesn't remove the source's chunks from rag_chunks in python-service (check whether orphaned chunks still show up in chat answers; needs a python delete-by-source endpoint)
+
 ## Features (keep simple)
 - [x] Removed dead buttons (Connect Notion, chat Attach file, user-menu Settings); AdminPage 'Generate New Key' dead button removed too
 - [x] Sources > Notes upload zone was a dead button; now uploads .md/.txt via /sources/notes/upload

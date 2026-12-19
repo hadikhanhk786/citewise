@@ -251,4 +251,18 @@ describe('DELETE /api/sources/:id', () => {
 
     expect(res.status).toBe(404);
   });
+
+  it('should return 404 and not delete a source from another workspace', async () => {
+    (prisma.source.findUnique as jest.Mock).mockResolvedValue({
+      id: SOURCE_ID,
+      workspaceId: '00000000-0000-4000-a000-0000000000ff',
+    });
+
+    const res = await authed(
+      request(app).delete(`/api/sources/${SOURCE_ID}?workspaceId=${WORKSPACE_ID}`)
+    );
+
+    expect(res.status).toBe(404);
+    expect(prisma.source.delete).not.toHaveBeenCalled();
+  });
 });
