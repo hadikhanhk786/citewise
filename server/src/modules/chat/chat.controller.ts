@@ -31,6 +31,15 @@ export const chatController = {
     }
   },
 
+  deleteSession: async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      await chatService.deleteSession(req.params.id as string, req.user!.id);
+      res.status(204).send();
+    } catch (error) {
+      next(error);
+    }
+  },
+
   getMessages: async (req: Request, res: Response, next: NextFunction) => {
       try {
           const { id } = req.params;

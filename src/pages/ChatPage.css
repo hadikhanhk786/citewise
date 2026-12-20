@@ -72,6 +72,13 @@
   font-family: var(--font-family);
   transition: background var(--transition-fast);
 }
+.session-row { display: flex; align-items: center; gap: 2px; }
+.session-row .session-item { flex: 1; min-width: 0; }
+.session-delete {
+  background: none; border: none; cursor: pointer; padding: var(--space-2);
+  color: var(--color-text-tertiary); border-radius: var(--radius-md);
+}
+.session-delete:hover { color: var(--color-danger, #dc2626); background: var(--color-bg-hover); }
 .session-item:hover { background: var(--color-bg-hover); }
 .session-active { background: var(--color-accent-muted); }
 

@@ -32,6 +32,12 @@ export const getMessagesSchema = z.object({
   }),
 });
 
+export const deleteSessionSchema = z.object({
+  params: z.object({
+    id: z.string().uuid(),
+  }),
+});
+
 export const renameSessionSchema = z.object({
   params: z.object({
     id: z.string().uuid(),

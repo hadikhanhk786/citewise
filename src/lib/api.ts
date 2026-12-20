@@ -154,6 +154,10 @@ export const fetchChatSessions = async (): Promise<ChatSession[]> => {
   }));
 };
 
+export const deleteChatSession = async (id: string): Promise<void> => {
+  await apiClient.delete(`/chat/sessions/${id}`);
+};
+
 export const renameChatSession = async (id: string, title: string): Promise<void> => {
   await apiClient.patch(`/chat/sessions/${id}`, { title });
 };

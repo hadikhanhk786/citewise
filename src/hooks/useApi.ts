@@ -86,6 +86,14 @@ export const useRenameChatSession = () => {
   });
 };
 
+export const useDeleteChatSession = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => api.deleteChatSession(id),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['chat', 'sessions'] }),
+  });
+};
+
 export const useChatMessages = (sessionId: string | null) =>
   useQuery({
     queryKey: ['chat', 'messages', sessionId],

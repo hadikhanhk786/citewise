@@ -35,6 +35,15 @@ export const chatService = {
     return prisma.chatSession.update({ where: { id: sessionId }, data: { title: title.trim() } });
   },
 
+  async deleteSession(sessionId: string, userId: string) {
+    const session = await prisma.chatSession.findUnique({ where: { id: sessionId } });
+    if (!session || session.userId !== userId) {
+      throw new AppError(ERROR_CODES.NOT_FOUND, { message: 'Session not found', statusCode: 404 });
+    }
+    // Messages are removed by the ON DELETE CASCADE relation.
+    await prisma.chatSession.delete({ where: { id: sessionId } });
+  },
+
   async getSessionMessages(sessionId: string, userId: string) {
     const session = await prisma.chatSession.findUnique({
       where: { id: sessionId },

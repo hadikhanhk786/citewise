@@ -14,6 +14,7 @@ jest.mock('../lib/prisma', () => ({
       findMany: jest.fn(),
       findUnique: jest.fn(),
       update: jest.fn(),
+      delete: jest.fn(),
     },
     chatMessage: {
       create: jest.fn(),
@@ -384,5 +385,27 @@ describe('PATCH /api/chat/sessions/:id', () => {
   it('returns 422 for an empty title', async () => {
     const res = await authed(request(app).patch(`/api/chat/sessions/${SESSION_ID}`)).send({ title: '  ' });
     expect(res.status).toBe(422);
+  });
+});
+
+describe('DELETE /api/chat/sessions/:id', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockAuthAndWorkspace();
+  });
+
+  it('deletes the user\'s own session', async () => {
+    (prisma.chatSession.findUnique as jest.Mock).mockResolvedValue({ id: SESSION_ID, userId: 'user-1' });
+    (prisma.chatSession.delete as jest.Mock).mockResolvedValue({});
+    const res = await authed(request(app).delete(`/api/chat/sessions/${SESSION_ID}`));
+    expect(res.status).toBe(204);
+    expect(prisma.chatSession.delete).toHaveBeenCalledWith({ where: { id: SESSION_ID } });
+  });
+
+  it('returns 404 for another user\'s session and deletes nothing', async () => {
+    (prisma.chatSession.findUnique as jest.Mock).mockResolvedValue({ id: SESSION_ID, userId: 'other' });
+    const res = await authed(request(app).delete(`/api/chat/sessions/${SESSION_ID}`));
+    expect(res.status).toBe(404);
+    expect(prisma.chatSession.delete).not.toHaveBeenCalled();
   });
 });

@@ -3,10 +3,10 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
     Search, Plus, Send, ChevronDown, ChevronRight,
-    FileText, ToggleLeft, ToggleRight, MessageSquare, FileType, Hash, Filter, X, Download, Copy, AlertTriangle
+    FileText, ToggleLeft, ToggleRight, MessageSquare, FileType, Hash, Filter, X, Download, Copy, AlertTriangle, Trash2
 } from 'lucide-react';
 import { Badge, Button, Skeleton } from '../components/ui';
-import { useChatSessions, useChatMessages, useSendMessage, useCreateChatSession, useRenameChatSession, usePdfSources } from '../hooks/useApi';
+import { useChatSessions, useChatMessages, useSendMessage, useCreateChatSession, useRenameChatSession, useDeleteChatSession, usePdfSources } from '../hooks/useApi';
 import type { Citation } from '../lib/types';
 import { useToast } from '../components/ui/Toast';
 import { useAuth } from '../context/AuthContext';
@@ -61,6 +61,15 @@ export const ChatPage: React.FC = () => {
     const sendMutation = useSendMessage();
     const createSession = useCreateChatSession();
     const renameSession = useRenameChatSession();
+    const deleteSession = useDeleteChatSession();
+
+    const handleDelete = (id: string, title: string) => {
+        if (!window.confirm(`Delete chat "${title}"? This cannot be undone.`)) return;
+        deleteSession.mutate(id, {
+            onSuccess: () => { if (selectedSession === id) { setSelectedSession(null); setIsNewChat(true); } },
+            onError: (err) => toast.addToast(parseApiError(err).message, 'error'),
+        });
+    };
 
     const handleRename = (id: string, current: string) => {
         const title = window.prompt('Rename chat', current)?.trim();
@@ -210,8 +219,8 @@ export const ChatPage: React.FC = () => {
                         </div>
                     ) : (
                         filteredSessions.map(s => (
+                            <div key={s.id} className="session-row">
                             <button
-                                key={s.id}
                                 className={`session-item ${selectedSession === s.id ? 'session-active' : ''}`}
                                 onClick={() => { setSelectedSession(s.id); setActiveCitation(null); setShowSessions(false); }}
                                 onDoubleClick={() => handleRename(s.id, s.title)}
@@ -220,6 +229,10 @@ export const ChatPage: React.FC = () => {
                                 <span className="session-item-title">{s.title}</span>
                                 <span className="session-item-meta">{s.updatedAt}</span>
                             </button>
+                            <button className="session-delete" onClick={() => handleDelete(s.id, s.title)} aria-label={`Delete chat ${s.title}`} title="Delete chat">
+                                <Trash2 size={14} />
+                            </button>
+                            </div>
                         ))
                     )}
                 </div>

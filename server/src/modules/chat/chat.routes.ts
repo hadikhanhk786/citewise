@@ -3,7 +3,7 @@ import { chatController } from './chat.controller';
 import { validate } from '../../middleware/validate';
 import { authenticate } from '../../middleware/auth';
 import { checkWorkspace } from '../../middleware/workspace';
-import { createSessionSchema, sendMessageSchema, listSessionsSchema, getMessagesSchema, renameSessionSchema } from './chat.schema';
+import { createSessionSchema, sendMessageSchema, listSessionsSchema, getMessagesSchema, renameSessionSchema, deleteSessionSchema } from './chat.schema';
 
 const router = Router();
 
@@ -18,6 +18,7 @@ router.get('/sessions', validate(listSessionsSchema), checkWorkspace, chatContro
 // For these, we don't have workspaceId in the request directly, 
 // the controller or service should ideally check if the session belongs to the user
 router.patch('/sessions/:id', validate(renameSessionSchema), chatController.renameSession);
+router.delete('/sessions/:id', validate(deleteSessionSchema), chatController.deleteSession);
 router.get('/sessions/:id/messages', validate(getMessagesSchema), chatController.getMessages);
 router.post('/sessions/:id/messages', validate(sendMessageSchema), chatController.sendMessage);
 
