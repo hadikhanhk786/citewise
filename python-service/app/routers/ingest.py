@@ -33,6 +33,17 @@ async def _read_pdf_upload(file: UploadFile) -> bytes:
     return content_bytes
 
 
+@router.delete("/ingest/source/{workspaceId}/{sourceId}")
+async def delete_source_chunks(workspaceId: UUID, sourceId: str, db: AsyncSession = Depends(get_db)):
+    """Remove every chunk of a deleted source so chat can no longer cite it."""
+    await db.execute(delete(RagChunk).where(
+        RagChunk.workspace_id == workspaceId,
+        RagChunk.source_id == sourceId,
+    ))
+    await db.commit()
+    return {"deleted": sourceId}
+
+
 @router.post("/ingest/pdf/extract", response_model=ExtractPdfResponse)
 async def extract_pdf(file: UploadFile = File(...)):
     """Validate a PDF and report what text can be extracted, without storing anything."""

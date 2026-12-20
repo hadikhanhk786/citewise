@@ -4,7 +4,7 @@ import { app } from '../app';
 // ── Mocks ──────────────────────────────────────────────────────────────
 
 jest.mock('../clients/aiClient', () => ({
-  aiClient: { post: jest.fn(), get: jest.fn() },
+  aiClient: { post: jest.fn(), get: jest.fn(), delete: jest.fn() },
 }));
 
 jest.mock('../lib/prisma', () => ({
@@ -234,6 +234,20 @@ describe('DELETE /api/sources/:id', () => {
       workspaceId: WORKSPACE_ID,
     });
     (prisma.source.delete as jest.Mock).mockResolvedValue({});
+    (aiClient.delete as jest.Mock).mockResolvedValue({ data: {} });
+
+    const res = await authed(
+      request(app).delete(`/api/sources/${SOURCE_ID}?workspaceId=${WORKSPACE_ID}`)
+    );
+
+    expect(res.status).toBe(204);
+    expect(aiClient.delete).toHaveBeenCalledWith(`/ingest/source/${WORKSPACE_ID}/${SOURCE_ID}`);
+  });
+
+  it('should still return 204 if removing chunks from the AI service fails', async () => {
+    (prisma.source.findUnique as jest.Mock).mockResolvedValue({ id: SOURCE_ID, workspaceId: WORKSPACE_ID });
+    (prisma.source.delete as jest.Mock).mockResolvedValue({});
+    (aiClient.delete as jest.Mock).mockRejectedValue(new Error('down'));
 
     const res = await authed(
       request(app).delete(`/api/sources/${SOURCE_ID}?workspaceId=${WORKSPACE_ID}`)

@@ -37,7 +37,7 @@
 - [x] python-service/.env.example: documented optional CHAT_PROVIDER, CHUNK_*, DEFAULT_TOP_K, SIMILARITY_THRESHOLD, MAX_SUMMARY_TOKENS, ALLOWED_ORIGINS, SEARXNG_URL
 
 - [x] test: deleting a source from another workspace returns 404 and doesn't delete (sources.test.ts)
-- [ ] deleteSource doesn't remove the source's chunks from rag_chunks in python-service (check whether orphaned chunks still show up in chat answers; needs a python delete-by-source endpoint)
+- [x] deleteSource now removes the source's chunks via python `DELETE /ingest/source/{workspaceId}/{sourceId}` (best effort)
 
 ## Features (keep simple)
 - [x] Removed dead buttons (Connect Notion, chat Attach file, user-menu Settings); AdminPage 'Generate New Key' dead button removed too

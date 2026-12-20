@@ -88,3 +88,11 @@ def test_export_returns_jsonl_per_item(client, db, monkeypatch):
     assert r.status_code == 200
     rows = [json.loads(line) for line in r.text.splitlines()]
     assert rows == [{"source": "lib:user:my-notes", "title": "My Notes", "url": "", "text": "first\n\nsecond"}]
+
+
+def test_delete_source_chunks(client, db):
+    r = client.delete("/ingest/source/00000000-0000-4000-a000-000000000001/src-1")
+    assert r.status_code == 200
+    assert r.json() == {"deleted": "src-1"}
+    db.execute.assert_awaited()
+    db.commit.assert_awaited()

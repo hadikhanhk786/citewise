@@ -196,6 +196,11 @@ export const sourcesService = {
       where: { id },
     });
 
+    // Best effort: the source row is gone, so a failure only leaves orphaned chunks.
+    await aiClient
+      .delete(`/ingest/source/${workspaceId}/${id}`)
+      .catch((e) => logger.warn({ err: e?.message, sourceId: id }, 'Failed to delete source chunks'));
+
     return { success: true };
   },
 
