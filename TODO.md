@@ -95,3 +95,5 @@
 - [x] Admin page: error state with Retry for the Training Library and API Keys lists
 - Sources page: show upload progress per row (status badge and error reason already exist)
 - [x] Admin page: removed the fake API Keys section (mock data, toast-only buttons, no server routes)
+- [x] docs: TEST_CHECKLIST section 8 covers invites, chat rename/delete and the training library
+- Sources page: persist nothing new; next simple idea: show chunk count per source row (data already returned by the list route?)

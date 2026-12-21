@@ -89,6 +89,23 @@
 
 ---
 
+## 8. Invites, Chat Management & Training Library
+
+| ID | Feature | Scenario | Input | Expected Result | Actual Result | Status |
+|----|---------|----------|-------|-----------------|---------------|--------|
+| AD-01 | Invite link | Admin creates invite | `POST /api/auth/invites` `{ email, days }` as ADMIN | 200 `{ link }` that works on the register page for that email | | - |
+| AD-02 | Invite link | Non-admin | Same request as a normal user | 403 | | - |
+| AD-03 | Invite link | Bad email | `{ email: "nope" }` | 422 | | - |
+| CH-01 | Rename chat | Own session | `PATCH /api/chat/sessions/:id` `{ title }` (or double-click in the chat list) | 200, new title shown | | - |
+| CH-02 | Delete chat | Own session | `DELETE /api/chat/sessions/:id` (trash button) | Session and its messages removed | | - |
+| CH-03 | Delete chat | Another user's session | Same request with someone else's id | 404, nothing deleted | | - |
+| LB-01 | Training library | Add link / file | Admin page: add a URL or `.pdf/.html/.md/.txt` file | Item listed with chunk count | | - |
+| LB-02 | Training library | Non-admin | `GET /api/library` as a normal user | 403 | | - |
+| LB-03 | Training library | Delete item | Trash button on a library item | Item and its chunks removed | | - |
+| LB-04 | Library export | Bearer token | `GET /library/export` with `Authorization: Bearer <GPU_TOKEN>` | JSONL of user-added items; 401/403 without the token | | - |
+
+---
+
 ## Summary
 
 | Category | Total | Pass | Fail | Skip | Not Run |
@@ -99,4 +116,5 @@
 | strictSources | 3 | | | | 3 |
 | Health Endpoints | 5 | | | | 5 |
 | Infrastructure | 6 | | | | 6 |
-| **Total** | **35** | | | | **35** |
+| Invites, Chat & Library | 10 | | | | 10 |
+| **Total** | **45** | | | | **45** |
