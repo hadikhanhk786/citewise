@@ -96,4 +96,6 @@
 - Sources page: show upload progress per row (status badge and error reason already exist)
 - [x] Admin page: removed the fake API Keys section (mock data, toast-only buttons, no server routes)
 - [x] docs: TEST_CHECKLIST section 8 covers invites, chat rename/delete and the training library
-- Sources page: persist nothing new; next simple idea: show chunk count per source row (data already returned by the list route?)
+- Sources page: chunk count per source row (blocked: chunk counts aren't stored on the source row and the schema is owner-only; would need a python count endpoint)
+- [x] test: login (401 unknown/wrong password, 422 bad email, token on success) and duplicate-email register (auth.test.ts)
+- test: add server tests for GET /api/auth/me and /api/analytics routes
