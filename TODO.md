@@ -99,4 +99,5 @@
 - Sources page: chunk count per source row (blocked: chunk counts aren't stored on the source row and the schema is owner-only; would need a python count endpoint)
 - [x] test: login (401 unknown/wrong password, 422 bad email, token on success) and duplicate-email register (auth.test.ts)
 - [x] fix: GET /api/auth/me returned the user's passwordHash; now stripped (+ tests for /me)
-- test: add server tests for /api/analytics routes (dashboard, insights, 400 without workspaceId, 403 non-member)
+- [x] test: /api/analytics routes (401, 400 without workspaceId, 403 non-member, dashboard kpis, insights rates)
+- test: server tests for the python-service proxy error path (AI service down -> friendly error) in chat/sources
