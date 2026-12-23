@@ -1,5 +1,6 @@
 import request from 'supertest';
 import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
 import { app } from '../app';
 import { prisma } from '../lib/prisma';
 import { createInvite } from '../lib/invite';
@@ -47,5 +48,31 @@ describe('POST /api/auth/register duplicate email', () => {
       .send({ email, password: 'longpassword', name: 'Dup User', invite: createInvite(email) });
     expect(res.status).toBe(400);
     expect(prisma.$transaction).not.toHaveBeenCalled();
+  });
+});
+
+describe('GET /api/auth/me', () => {
+  beforeEach(() => jest.clearAllMocks());
+
+  it('returns 401 without a token', async () => {
+    const res = await request(app).get('/api/auth/me');
+    expect(res.status).toBe(401);
+  });
+
+  it('returns the user without the password hash', async () => {
+    const token = jwt.sign({ userId: 'u1', role: 'MEMBER' }, process.env.JWT_SECRET as string);
+    findUnique.mockResolvedValue({
+      id: 'u1',
+      email: 'a@b.com',
+      name: 'A',
+      role: 'MEMBER',
+      passwordHash: 'secret-hash',
+      workspaceMemberships: [],
+    });
+    const res = await request(app).get('/api/auth/me').set('Authorization', `Bearer ${token}`);
+    expect(res.status).toBe(200);
+    expect(res.body.email).toBe('a@b.com');
+    expect(JSON.stringify(res.body)).not.toContain('secret-hash');
+    expect(res.body.passwordHash).toBeUndefined();
   });
 });

@@ -122,6 +122,9 @@ export const authService = {
       throw new AppError('User not found', 404);
     }
 
-    return user;
+    // never send the password hash to the client
+    const { passwordHash, ...safeUser } = user;
+    void passwordHash;
+    return safeUser;
   },
 };
