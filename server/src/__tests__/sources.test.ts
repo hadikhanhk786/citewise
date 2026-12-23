@@ -151,6 +151,28 @@ describe('POST /api/sources/pdf', () => {
     });
   });
 
+  it('marks the source ERROR when the AI service fails to ingest the PDF', async () => {
+    (prisma.source.create as jest.Mock).mockResolvedValue({
+      id: SOURCE_ID, workspaceId: WORKSPACE_ID, type: 'PDF', title: 'bad.pdf', status: 'INDEXING',
+    });
+    (prisma.source.update as jest.Mock).mockResolvedValue({});
+    (aiClient.post as jest.Mock).mockRejectedValue(new Error('AI service down'));
+
+    const res = await authed(
+      request(app)
+        .post('/api/sources/pdf')
+        .field('workspaceId', WORKSPACE_ID)
+        .attach('file', Buffer.from('%PDF-1.4 fake pdf bytes'), 'bad.pdf')
+    );
+    expect(res.status).toBe(201);
+
+    await new Promise((r) => setTimeout(r, 50));
+    expect(prisma.source.update).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { id: SOURCE_ID }, data: expect.objectContaining({ status: 'ERROR' }) })
+    );
+    expect(prisma.pdfDocument.upsert).not.toHaveBeenCalled();
+  });
+
   it('should return 400 when no file is attached', async () => {
     const res = await authed(
       request(app)
