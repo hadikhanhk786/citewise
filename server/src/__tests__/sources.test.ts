@@ -93,6 +93,28 @@ describe('POST /api/sources/notes/upload', () => {
     });
   });
 
+  it('marks the source ERROR when the AI service fails to ingest the notes', async () => {
+    (prisma.source.create as jest.Mock).mockResolvedValue({
+      id: SOURCE_ID, workspaceId: WORKSPACE_ID, type: 'NOTES', title: 'bad.md', status: 'INDEXING',
+    });
+    (prisma.source.update as jest.Mock).mockResolvedValue({});
+    (aiClient.post as jest.Mock).mockRejectedValue(new Error('AI service down'));
+
+    const res = await authed(
+      request(app)
+        .post('/api/sources/notes/upload')
+        .field('workspaceId', WORKSPACE_ID)
+        .attach('file', Buffer.from('# Notes'), 'bad.md')
+    );
+    expect(res.status).toBe(201);
+
+    await new Promise((r) => setTimeout(r, 50));
+    expect(prisma.source.update).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { id: SOURCE_ID }, data: expect.objectContaining({ status: 'ERROR' }) })
+    );
+    expect(prisma.notesCollection.upsert).not.toHaveBeenCalled();
+  });
+
   it('should return 400 when no file is attached', async () => {
     const res = await authed(
       request(app)
