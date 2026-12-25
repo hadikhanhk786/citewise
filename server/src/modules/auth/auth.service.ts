@@ -29,12 +29,14 @@ export const authService = {
 
     // Transaction: Create user + default workspace
     const result = await prisma.$transaction(async (tx) => {
+      // Only the very first account is an admin; invited members must not be.
+      const isFirstUser = (await tx.user.count()) === 0;
       const user = await tx.user.create({
         data: {
           email: input.email,
           passwordHash: hashedPassword,
           name: input.name,
-          role: 'ADMIN', // First user is admin for simplicity in this MVP
+          role: isFirstUser ? 'ADMIN' : 'MEMBER',
         },
       });
 

@@ -13,6 +13,7 @@
 - [x] testing/fixtures: dropped YOUTUBE entries from chat-queries.json and sample-notes.md
 
 ## Bugs
+- [x] register made every invited user an ADMIN (bypassing ADMIN-only invites/library); now only the first account is ADMIN, others MEMBER (+ tests). Owner: existing invited accounts in the DB may still be ADMIN and need a manual role fix
 - [x] audited src/ API paths against server routes: all match (checked 2026-12-05); removed dead commented-out health route lines in app.ts
 - [x] chat send-message schema didn't validate `sourceIds` (now must be a list of UUIDs)
 - [x] python-service/requirements.txt: `psycopg[binary]` and `sqlalchemy` pins relaxed to ranges so deps install on current Python

@@ -51,6 +51,35 @@ describe('POST /api/auth/register duplicate email', () => {
   });
 });
 
+describe('POST /api/auth/register role', () => {
+  const register = async (userCount: number) => {
+    findUnique.mockResolvedValue(null);
+    const create = jest.fn().mockImplementation(async ({ data }) => ({ id: 'u2', ...data }));
+    (prisma.$transaction as jest.Mock).mockImplementation(async (fn) =>
+      fn({
+        user: { count: jest.fn().mockResolvedValue(userCount), create },
+        workspace: { create: jest.fn().mockResolvedValue({ id: 'w1' }) },
+        workspaceMember: { create: jest.fn().mockResolvedValue({ id: 'm1' }) },
+      })
+    );
+    const email = 'new@example.com';
+    const res = await request(app).post('/api/auth/register')
+      .send({ email, password: 'longpassword', name: 'New User', invite: createInvite(email) });
+    return { res, create };
+  };
+
+  it('makes an invited member a MEMBER, not an admin', async () => {
+    const { res, create } = await register(1);
+    expect(res.status).toBe(201);
+    expect(create.mock.calls[0][0].data.role).toBe('MEMBER');
+  });
+
+  it('makes the very first account an ADMIN', async () => {
+    const { create } = await register(0);
+    expect(create.mock.calls[0][0].data.role).toBe('ADMIN');
+  });
+});
+
 describe('GET /api/auth/me', () => {
   beforeEach(() => jest.clearAllMocks());
 
