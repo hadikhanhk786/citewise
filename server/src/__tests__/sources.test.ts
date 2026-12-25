@@ -298,6 +298,7 @@ describe('DELETE /api/sources/:id', () => {
     );
 
     expect(res.status).toBe(204);
+    expect(prisma.source.delete).toHaveBeenCalledWith({ where: { id: SOURCE_ID } });
   });
 
   it('should return 404 if source does not exist', async () => {
