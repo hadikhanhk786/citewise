@@ -62,12 +62,14 @@ export const deleteLibraryItem = async (sourceId: string): Promise<void> => {
 
 /* ===== Health ===== */
 export const fetchHealth = async (): Promise<{ status: 'healthy' | 'degraded' | 'down' }> => {
-  const { data } = await apiClient.get('/health');
-  // Map backend services status to overall status
-  // The API reports the RAG service as `ai` (older builds used `python`).
-  const ai = data.services.ai ?? data.services.python;
-  if (ai !== 'ok' && ai !== 'ok (assumed)') return { status: 'degraded' };
-  return { status: 'healthy' };
+  try {
+    const { data } = await apiClient.get('/health');
+    // The API reports degraded when the database or the RAG service is down.
+    return { status: data.status === 'ok' ? 'healthy' : 'degraded' };
+  } catch {
+    // The API itself is unreachable.
+    return { status: 'down' };
+  }
 };
 
 /* ===== Dashboard ===== */

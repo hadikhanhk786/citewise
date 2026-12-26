@@ -42,6 +42,7 @@
 
 - [x] auth: invites match email case-insensitively but accounts were stored/looked up case-sensitively ("Bob@x.com" could register but not log in as bob@x.com); now stored lowercased, login lowercases (falls back to typed email for old accounts) (+ tests)
 - [x] GET /api/sources didn't include pdfDocument, so the Sources 'Pages' column was always '—'; now included (+ test)
+- [x] header health badge showed 'Healthy' when the API was unreachable (no data) or the DB was down; now 'Down' / 'Degraded' from the API's overall status. No regression test: no frontend test runner
 
 ## Features (keep simple)
 - [x] Removed dead buttons (Connect Notion, chat Attach file, user-menu Settings); AdminPage 'Generate New Key' dead button removed too
