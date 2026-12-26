@@ -40,6 +40,8 @@
 - [x] test: deleting a source from another workspace returns 404 and doesn't delete (sources.test.ts)
 - [x] deleteSource now removes the source's chunks via python `DELETE /ingest/source/{workspaceId}/{sourceId}` (best effort)
 
+- [x] auth: invites match email case-insensitively but accounts were stored/looked up case-sensitively ("Bob@x.com" could register but not log in as bob@x.com); now stored lowercased, login lowercases (falls back to typed email for old accounts) (+ tests)
+
 ## Features (keep simple)
 - [x] Removed dead buttons (Connect Notion, chat Attach file, user-menu Settings); AdminPage 'Generate New Key' dead button removed too
 - [x] Sources > Notes upload zone was a dead button; now uploads .md/.txt via /sources/notes/upload

@@ -34,6 +34,13 @@ describe('POST /api/auth/login', () => {
     expect(JSON.stringify(res.body)).toContain('token');
   });
 
+  it('logs in regardless of email capitalisation', async () => {
+    findUnique.mockImplementation(async ({ where }) =>
+      where.email === 'a@b.com' ? { id: 'u1', role: 'MEMBER', passwordHash: await bcrypt.hash('rightpass1', 4) } : null);
+    const res = await request(app).post('/api/auth/login').send({ email: 'A@B.com', password: 'rightpass1' });
+    expect(res.status).toBe(200);
+  });
+
   it('returns 422 for a malformed email', async () => {
     const res = await request(app).post('/api/auth/login').send({ email: 'nope', password: 'x' });
     expect(res.status).toBe(422);
@@ -67,6 +74,22 @@ describe('POST /api/auth/register role', () => {
       .send({ email, password: 'longpassword', name: 'New User', invite: createInvite(email) });
     return { res, create };
   };
+
+  it('stores the email lowercased even if typed with capitals', async () => {
+    findUnique.mockResolvedValue(null);
+    const create = jest.fn().mockImplementation(async ({ data }) => ({ id: 'u2', ...data }));
+    (prisma.$transaction as jest.Mock).mockImplementation(async (fn) =>
+      fn({
+        user: { count: jest.fn().mockResolvedValue(1), create },
+        workspace: { create: jest.fn().mockResolvedValue({ id: 'w1' }) },
+        workspaceMember: { create: jest.fn().mockResolvedValue({ id: 'm1' }) },
+      })
+    );
+    const res = await request(app).post('/api/auth/register')
+      .send({ email: 'Mixed@Example.com', password: 'longpassword', name: 'New User', invite: createInvite('mixed@example.com') });
+    expect(res.status).toBe(201);
+    expect(create.mock.calls[0][0].data.email).toBe('mixed@example.com');
+  });
 
   it('makes an invited member a MEMBER, not an admin', async () => {
     const { res, create } = await register(1);

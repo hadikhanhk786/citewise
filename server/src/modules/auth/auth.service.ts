@@ -17,8 +17,10 @@ export const authService = {
       throw new AppError('Citewise is invite-only. Ask the owner for an invite link.', 403);
     }
 
+    // Invites match the email case-insensitively, so store it lowercased too.
+    const email = input.email.trim().toLowerCase();
     const existingUser = await prisma.user.findUnique({
-      where: { email: input.email },
+      where: { email },
     });
 
     if (existingUser) {
@@ -33,7 +35,7 @@ export const authService = {
       const isFirstUser = (await tx.user.count()) === 0;
       const user = await tx.user.create({
         data: {
-          email: input.email,
+          email,
           passwordHash: hashedPassword,
           name: input.name,
           role: isFirstUser ? 'ADMIN' : 'MEMBER',
@@ -78,16 +80,12 @@ export const authService = {
   },
 
   async login(input: LoginInput) {
-    const user = await prisma.user.findUnique({
-      where: { email: input.email },
-      include: {
-        workspaceMemberships: {
-          include: {
-            workspace: true,
-          },
-        },
-      },
-    });
+    // Accounts are stored lowercased; fall back to the typed email for older mixed-case accounts.
+    const include = { workspaceMemberships: { include: { workspace: true } } };
+    const email = input.email.trim().toLowerCase();
+    const user =
+      (await prisma.user.findUnique({ where: { email }, include })) ??
+      (email !== input.email ? await prisma.user.findUnique({ where: { email: input.email }, include }) : null);
 
     if (!user) {
       throw new AppError('Invalid credentials', 401);
