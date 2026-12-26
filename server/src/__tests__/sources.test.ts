@@ -259,6 +259,13 @@ describe('GET /api/sources', () => {
     expect(res.body[0].type).toBe('PDF');
   });
 
+  it('includes the PDF document (page count) so the UI can show it', async () => {
+    (prisma.source.findMany as jest.Mock).mockResolvedValue([]);
+    await authed(request(app).get(`/api/sources?workspaceId=${WORKSPACE_ID}`));
+    const args = (prisma.source.findMany as jest.Mock).mock.calls[0][0];
+    expect(args.include.pdfDocument).toBe(true);
+  });
+
   it('should return 422 for missing workspaceId query param', async () => {
     const res = await authed(request(app).get('/api/sources'));
     // workspace middleware returns 400 if no workspaceId

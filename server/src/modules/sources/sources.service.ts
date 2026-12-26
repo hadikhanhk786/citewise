@@ -176,6 +176,7 @@ export const sourcesService = {
       orderBy: { createdAt: 'desc' },
       include: {
         notesCollection: true,
+        pdfDocument: true,
         _count: {
           select: { documents: true },
         },
