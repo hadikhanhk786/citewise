@@ -315,6 +315,29 @@ describe('POST /api/chat/sessions/:id/messages', () => {
 
     expect(res.status).toBe(500);
   });
+
+  it('stores an assistant fallback with an error marker (not citations) when the AI call fails', async () => {
+    (prisma.chatSession.findUnique as jest.Mock).mockResolvedValue({
+      id: SESSION_ID,
+      workspaceId: WORKSPACE_ID,
+      userId: 'user-1',
+      mode: 'HYBRID',
+    });
+    (prisma.chatMessage.create as jest.Mock).mockResolvedValue({ id: 'msg-1' });
+    (aiClient.post as jest.Mock).mockRejectedValue(new Error('boom'));
+
+    await authed(
+      request(app)
+        .post(`/api/chat/sessions/${SESSION_ID}/messages`)
+        .send({ content: 'Hello', mode: 'HYBRID' })
+    );
+
+    const fallback = (prisma.chatMessage.create as jest.Mock).mock.calls
+      .map((c) => c[0].data)
+      .find((d) => d.sender === 'ASSISTANT');
+    expect(fallback).toBeDefined();
+    expect(fallback.citations).toEqual([expect.objectContaining({ error: true })]);
+  });
 });
 
 // ── Tests: Get Messages ────────────────────────────────────────────────

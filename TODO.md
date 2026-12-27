@@ -45,6 +45,7 @@
 - [x] header health badge showed 'Healthy' when the API was unreachable (no data) or the DB was down; now 'Down' / 'Degraded' from the API's overall status. No regression test: no frontend test runner
 - [x] failed chat answers are stored with an `{error:true}` citation marker, which the UI showed as a bogus '1 citation' chip with no title; now filtered in api.ts. No regression test: no frontend test runner
 - [x] dead buttons: Dashboard quick actions now open Sources/Chat; removed the top-bar Notifications bell (no notifications exist)
+- [x] test: failed chat answers persist an assistant fallback with an `{error:true}` citation marker (chat.test.ts)
 
 ## Features (keep simple)
 - [x] Removed dead buttons (Connect Notion, chat Attach file, user-menu Settings); AdminPage 'Generate New Key' dead button removed too
