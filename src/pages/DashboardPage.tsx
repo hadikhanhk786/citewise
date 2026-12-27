@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { TrendingUp, TrendingDown, FileText, Zap, ArrowRight } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer } from 'recharts';
 import { PageHeader } from '../components/layout';
@@ -21,6 +22,7 @@ const activityColumns: Column<ActivityItem>[] = [
 ];
 
 export const DashboardPage: React.FC = () => {
+    const navigate = useNavigate();
     const { data, isLoading } = useDashboard();
 
     if (isLoading || !data) {
@@ -62,7 +64,7 @@ export const DashboardPage: React.FC = () => {
             {/* Quick Actions */}
             <div className="section-title">Quick Actions</div>
             <div className="quick-actions">
-                <button className="action-card">
+                <button className="action-card" onClick={() => navigate('/sources')}>
                     <div className="action-icon action-icon-blue"><FileText size={20} /></div>
                     <div className="action-text">
                         <span className="action-label">Upload Notes</span>
@@ -70,7 +72,7 @@ export const DashboardPage: React.FC = () => {
                     </div>
                     <ArrowRight size={16} className="action-arrow" />
                 </button>
-                <button className="action-card">
+                <button className="action-card" onClick={() => navigate('/chat')}>
                     <div className="action-icon action-icon-purple"><Zap size={20} /></div>
                     <div className="action-text">
                         <span className="action-label">Ask Hybrid Question</span>

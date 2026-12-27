@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom';
 
 import {
     LayoutDashboard, FolderOpen, MessageSquare, BarChart3, Shield,
-    Search, Plus, Bell, ChevronDown, LogOut, Activity, Menu
+    Search, Plus, ChevronDown, LogOut, Activity, Menu
 } from 'lucide-react';
 import { Badge } from '../ui';
 import { useAuth } from '../../context/AuthContext';
@@ -107,10 +107,6 @@ export const AppShell: React.FC<AppShellProps> = ({ children, healthStatus = 'he
                             <Activity size={12} style={{ marginRight: 4 }} />
                             {healthLabel}
                         </Badge>
-                        <button className="topbar-icon-btn" aria-label="Notifications">
-                            <Bell size={18} />
-                            <span className="notification-dot" />
-                        </button>
                         <NavLink to="/sources" className="topbar-new-source">
                             <Plus size={16} />
                             <span className="topbar-new-source-label">New Source</span>
