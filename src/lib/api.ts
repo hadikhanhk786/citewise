@@ -179,6 +179,10 @@ export const createChatSession = async (title: string = 'New Chat'): Promise<Cha
   };
 };
 
+// Failed answers are stored with an `{ error: true, code }` marker instead of real citations.
+const mapCitations = (list?: (ApiCitation & { error?: boolean })[]) =>
+  (list || []).filter((c) => !c.error).map(mapCitation);
+
 const mapCitation = (c: ApiCitation) => {
   let type: 'pdf' | 'note';
   if (c.sourceType === 'PDF') type = 'pdf';
@@ -199,7 +203,7 @@ export const fetchChatMessages = async (sessionId: string): Promise<ChatMessage[
       role: m.sender === 'USER' ? 'user' : 'assistant',
       content: m.content,
       timestamp: new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      citations: (m.citations || []).map(mapCitation),
+      citations: mapCitations(m.citations),
   }));
 };
 
@@ -231,7 +235,7 @@ export const sendChatMessage = async (
         role: 'assistant',
         content: data.assistantMessage.content,
         timestamp: new Date(data.assistantMessage.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        citations: (data.assistantMessage.citations || []).map(mapCitation),
+        citations: mapCitations(data.assistantMessage.citations),
     };
 };
 
