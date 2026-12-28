@@ -12,6 +12,8 @@ import type { NoteSource, PdfSource } from '../lib/types';
 import { parseApiError } from '../lib/errors';
 import './SourcesPage.css';
 
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // matches the server upload limit
+
 const sourceTabs: Tab[] = [
     { id: 'pdf', label: 'PDF', icon: <FileType size={16} /> },
     { id: 'notes', label: 'Notes', icon: <FileText size={16} /> },
@@ -48,6 +50,10 @@ export const SourcesPage: React.FC = () => {
             toast.addToast('Only .pdf files are supported here', 'error');
             return;
         }
+        if (file.size > MAX_UPLOAD_BYTES) {
+            toast.addToast('That file is over the 5 MB limit', 'error');
+            return;
+        }
         try {
             setErrorBanner(null);
             await uploadPdfMutation.mutateAsync(file);
@@ -63,6 +69,10 @@ export const SourcesPage: React.FC = () => {
         const name = file.name.toLowerCase();
         if (!name.endsWith('.md') && !name.endsWith('.txt')) {
             toast.addToast('Only .md and .txt files are supported here', 'error');
+            return;
+        }
+        if (file.size > MAX_UPLOAD_BYTES) {
+            toast.addToast('That file is over the 5 MB limit', 'error');
             return;
         }
         try {
