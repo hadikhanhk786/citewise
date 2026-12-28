@@ -47,6 +47,8 @@
 - [x] dead buttons: Dashboard quick actions now open Sources/Chat; removed the top-bar Notifications bell (no notifications exist)
 - [x] test: failed chat answers persist an assistant fallback with an `{error:true}` citation marker (chat.test.ts)
 
+- [x] chat: whitespace-only messages (and session titles) passed validation and were sent to the LLM; now trimmed before the min-length check (+ test)
+
 ## Features (keep simple)
 - [x] Removed dead buttons (Connect Notion, chat Attach file, user-menu Settings); AdminPage 'Generate New Key' dead button removed too
 - [x] Sources > Notes upload zone was a dead button; now uploads .md/.txt via /sources/notes/upload

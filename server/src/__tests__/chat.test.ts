@@ -235,6 +235,17 @@ describe('POST /api/chat/sessions/:id/messages', () => {
     });
   });
 
+  it('should return 422 for whitespace-only message content', async () => {
+    const res = await authed(
+      request(app)
+        .post(`/api/chat/sessions/${SESSION_ID}/messages`)
+        .send({ content: '   ', mode: 'HYBRID' })
+    );
+
+    expect(res.status).toBe(422);
+    expect(aiClient.post).not.toHaveBeenCalled();
+  });
+
   it('should return 422 for empty message content', async () => {
     const res = await authed(
       request(app)

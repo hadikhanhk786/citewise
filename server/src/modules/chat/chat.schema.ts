@@ -6,13 +6,13 @@ export const createSessionSchema = z.object({
   body: z.object({
     workspaceId: z.string().uuid(),
     mode: z.enum(CHAT_MODES).default('HYBRID'),
-    title: z.string().min(1).optional(),
+    title: z.string().trim().min(1).optional(),
   }),
 });
 
 export const sendMessageSchema = z.object({
   body: z.object({
-    content: z.string().min(1),
+    content: z.string().trim().min(1),
     mode: z.enum(CHAT_MODES).default('HYBRID'),
     strictSources: z.boolean().optional(),
     webSearch: z.boolean().optional(),
