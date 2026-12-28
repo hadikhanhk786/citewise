@@ -58,6 +58,15 @@ describe('POST /api/auth/register duplicate email', () => {
   });
 });
 
+describe('POST /api/auth/register validation', () => {
+  it('returns 422 for a whitespace-only name', async () => {
+    const email = 'ws@example.com';
+    const res = await request(app).post('/api/auth/register')
+      .send({ email, password: 'longpassword', name: '   ', invite: createInvite(email) });
+    expect(res.status).toBe(422);
+  });
+});
+
 describe('POST /api/auth/register role', () => {
   const register = async (userCount: number) => {
     findUnique.mockResolvedValue(null);
