@@ -114,4 +114,5 @@
 - [x] test: /api/analytics routes (401, 400 without workspaceId, 403 non-member, dashboard kpis, insights rates)
 - [x] test: AI service down during PDF ingestion marks the source ERROR (chat already covered)
 - [x] test: same ERROR-marking test for notes ingestion
+- [x] test: invite endpoint rejects days outside 1-90 and unauthenticated requests (invite.test.ts)
 - [x] test: deleteSource still deletes the row when the python chunk delete fails (sources.test.ts)

@@ -64,6 +64,17 @@ describe('POST /api/auth/invites (admin only)', () => {
     expect((await send({ email: 'nope' })).status).toBe(422);
   });
 
+  it('422 for days outside 1-90', async () => {
+    asRole('ADMIN');
+    expect((await send({ email: 'f@example.com', days: 0 })).status).toBe(422);
+    expect((await send({ email: 'f@example.com', days: 91 })).status).toBe(422);
+  });
+
+  it('401 without a token', async () => {
+    const res = await request(app).post('/api/auth/invites').send({ email: 'f@example.com' });
+    expect(res.status).toBe(401);
+  });
+
   it('returns a link whose token verifies for that email', async () => {
     asRole('ADMIN');
     const res = await send({ email: 'Friend@Example.com', days: 3 });
