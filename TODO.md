@@ -116,3 +116,4 @@
 - [x] test: same ERROR-marking test for notes ingestion
 - [x] test: invite endpoint rejects days outside 1-90 and unauthenticated requests (invite.test.ts)
 - [x] test: deleteSource still deletes the row when the python chunk delete fails (sources.test.ts)
+- [x] test: library add rejects a request with both a file and a link (library.test.ts)

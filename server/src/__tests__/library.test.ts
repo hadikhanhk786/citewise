@@ -34,6 +34,15 @@ describe('/api/library (admin only)', () => {
     expect(aiClient.post).not.toHaveBeenCalled();
   });
 
+  it('422 when both a file and a link are sent', async () => {
+    asRole('ADMIN');
+    const res = await auth(request(app).post('/api/library'))
+      .field('url', 'https://x.dev/a')
+      .attach('file', Buffer.from('hello'), 'a.md');
+    expect(res.status).toBe(422);
+    expect(aiClient.post).not.toHaveBeenCalled();
+  });
+
   it('proxies a link to the RAG service', async () => {
     asRole('ADMIN');
     (aiClient.post as jest.Mock).mockResolvedValue({ data: { sourceId: 'lib:user:x', title: 'X', chunks: 3 } });
