@@ -53,6 +53,8 @@
 
 - [x] security: checkWorkspace trusted an `x-workspace-id` header while controllers used the body/query workspaceId, so a member of one workspace could act on another; header no longer read (+ test in chat.test.ts)
 
+- [ ] chat sendMessage doesn't re-check the user is still a workspace member (only session ownership); low risk, consider
+
 ## Features (keep simple)
 - [x] Removed dead buttons (Connect Notion, chat Attach file, user-menu Settings); AdminPage 'Generate New Key' dead button removed too
 - [x] Sources > Notes upload zone was a dead button; now uploads .md/.txt via /sources/notes/upload
@@ -119,3 +121,4 @@
 - [x] test: invite endpoint rejects days outside 1-90 and unauthenticated requests (invite.test.ts)
 - [x] test: deleteSource still deletes the row when the python chunk delete fails (sources.test.ts)
 - [x] test: library add rejects a request with both a file and a link (library.test.ts)
+- [x] test: chat sourceIds are forwarded to the RAG service as filters (chat.test.ts)

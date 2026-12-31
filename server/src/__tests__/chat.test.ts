@@ -253,6 +253,30 @@ describe('POST /api/chat/sessions/:id/messages', () => {
     });
   });
 
+  it('passes sourceIds to the RAG service as a filter and sends the stored session workspace', async () => {
+    (prisma.chatSession.findUnique as jest.Mock).mockResolvedValue({
+      id: SESSION_ID,
+      workspaceId: WORKSPACE_ID,
+      userId: 'user-1',
+      mode: 'HYBRID',
+    });
+    (prisma.chatMessage.create as jest.Mock).mockResolvedValue({ id: 'm', sender: 'USER' });
+    (aiClient.post as jest.Mock).mockResolvedValue({ data: { answer: 'ok', citations: [] } });
+    const sourceId = '00000000-0000-4000-a000-000000000030';
+
+    const res = await authed(
+      request(app)
+        .post(`/api/chat/sessions/${SESSION_ID}/messages`)
+        .send({ content: 'Hi', mode: 'PDF', sourceIds: [sourceId] })
+    );
+
+    expect(res.status).toBe(200);
+    expect(aiClient.post).toHaveBeenCalledWith(
+      '/rag/chat',
+      expect.objectContaining({ workspaceId: WORKSPACE_ID, mode: 'PDF', filters: { sourceIds: [sourceId] } }),
+    );
+  });
+
   it('should return 422 for whitespace-only message content', async () => {
     const res = await authed(
       request(app)
