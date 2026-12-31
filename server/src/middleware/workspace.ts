@@ -8,8 +8,9 @@ export const checkWorkspace = async (req: Request, res: Response, next: NextFunc
       return next(new AppError('Unauthorized', 401));
     }
 
-    // `workspaceId` might be in headers, body, query, or params depending on the route
-    const workspaceId = req.headers['x-workspace-id'] || req.body?.workspaceId || req.query.workspaceId || req.params.workspaceId;
+    // Same sources and order the controllers use (body, then query). A header must not
+    // be checked here: controllers ignore it, so it could name a different workspace.
+    const workspaceId = req.body?.workspaceId || req.query.workspaceId || req.params.workspaceId;
 
     if (!workspaceId) {
       // If a route requires workspaceId but none is provided, validation should ideally catch it first.

@@ -91,6 +91,24 @@ describe('POST /api/chat/sessions', () => {
     });
   });
 
+  it('ignores an x-workspace-id header and checks membership of the body workspaceId', async () => {
+    mockAuthAndWorkspace();
+    (prisma.workspaceMember.findUnique as jest.Mock).mockResolvedValue(null);
+
+    const res = await authed(
+      request(app)
+        .post('/api/chat/sessions')
+        .set('x-workspace-id', '00000000-0000-4000-a000-0000000000ff')
+        .send({ workspaceId: WORKSPACE_ID, mode: 'HYBRID' })
+    );
+
+    expect(res.status).toBe(403);
+    expect(prisma.workspaceMember.findUnique).toHaveBeenCalledWith({
+      where: { workspaceId_userId: { userId: 'user-1', workspaceId: WORKSPACE_ID } },
+    });
+    expect(prisma.chatSession.create).not.toHaveBeenCalled();
+  });
+
   it('should return 422 for missing workspaceId', async () => {
     const res = await authed(
       request(app)

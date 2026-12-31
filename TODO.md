@@ -51,6 +51,8 @@
 - [x] register: whitespace-only name passed validation; now trimmed first (+ test)
 - [x] Sources: PDF/notes uploads over 5 MB are rejected in the browser with a clear toast instead of after the upload. No regression test: no frontend test runner
 
+- [x] security: checkWorkspace trusted an `x-workspace-id` header while controllers used the body/query workspaceId, so a member of one workspace could act on another; header no longer read (+ test in chat.test.ts)
+
 ## Features (keep simple)
 - [x] Removed dead buttons (Connect Notion, chat Attach file, user-menu Settings); AdminPage 'Generate New Key' dead button removed too
 - [x] Sources > Notes upload zone was a dead button; now uploads .md/.txt via /sources/notes/upload
