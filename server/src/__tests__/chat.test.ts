@@ -277,6 +277,27 @@ describe('POST /api/chat/sessions/:id/messages', () => {
     );
   });
 
+  it('returns 404 and does not call the RAG service when the user left the workspace', async () => {
+    (prisma.chatSession.findUnique as jest.Mock).mockResolvedValue({
+      id: SESSION_ID,
+      workspaceId: WORKSPACE_ID,
+      userId: 'user-1',
+      mode: 'HYBRID',
+    });
+    // auth passes (user exists) but the session's workspace membership is gone
+    (prisma.workspaceMember.findUnique as jest.Mock).mockResolvedValue(null);
+
+    const res = await authed(
+      request(app)
+        .post(`/api/chat/sessions/${SESSION_ID}/messages`)
+        .send({ content: 'Hi', mode: 'HYBRID' })
+    );
+
+    expect(res.status).toBe(404);
+    expect(prisma.chatMessage.create).not.toHaveBeenCalled();
+    expect(aiClient.post).not.toHaveBeenCalled();
+  });
+
   it('should return 422 for whitespace-only message content', async () => {
     const res = await authed(
       request(app)

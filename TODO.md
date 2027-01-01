@@ -53,7 +53,7 @@
 
 - [x] security: checkWorkspace trusted an `x-workspace-id` header while controllers used the body/query workspaceId, so a member of one workspace could act on another; header no longer read (+ test in chat.test.ts)
 
-- [ ] chat sendMessage doesn't re-check the user is still a workspace member (only session ownership); low risk, consider
+- [x] chat sendMessage now re-checks the user is still a member of the session's workspace (404 otherwise) (+ test)
 
 ## Features (keep simple)
 - [x] Removed dead buttons (Connect Notion, chat Attach file, user-menu Settings); AdminPage 'Generate New Key' dead button removed too

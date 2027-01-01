@@ -74,6 +74,14 @@ export const chatService = {
       throw new AppError(ERROR_CODES.NOT_FOUND, { message: 'Session not found', statusCode: 404 });
     }
 
+    // The user may have been removed from the workspace since creating the session
+    const membership = await prisma.workspaceMember.findUnique({
+      where: { workspaceId_userId: { workspaceId: session.workspaceId, userId } },
+    });
+    if (!membership) {
+      throw new AppError(ERROR_CODES.NOT_FOUND, { message: 'Session not found', statusCode: 404 });
+    }
+
     // 1. Save user message
     const userMessage = await prisma.chatMessage.create({
       data: { sessionId, sender: 'USER', content },
