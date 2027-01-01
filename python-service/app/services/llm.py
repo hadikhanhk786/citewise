@@ -78,8 +78,6 @@ class LLMService:
                 title=title,
                 sourceId=chunk.source_id,
                 docId=chunk.doc_id,
-                timestampStart=self._format_timestamp(meta.get('start')),
-                timestampEnd=self._format_timestamp(meta.get('end')),
                 page=meta.get('page'),
                 heading=meta.get('heading'),
                 snippet=snippet
@@ -171,13 +169,3 @@ For questions about content, prefer the provided sources and use your knowledge 
             raise to_app_exception(e, default_code=ErrorCode.LLM_FAILED, model=self.model_name) from e
         content = response.content
         return content if isinstance(content, str) else json.dumps(content)
-
-    def _format_ts_display(self, seconds: float | None) -> str:
-        if seconds is None:
-            return "00:00"
-        mins, secs = divmod(int(seconds), 60)
-        return f"{mins:02d}:{secs:02d}"
-
-    def _format_timestamp(self, seconds: float | None) -> str | None:
-        if seconds is None: return None
-        return str(int(seconds))

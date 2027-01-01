@@ -22,8 +22,6 @@ class Citation(BaseModel):
     title: str
     sourceId: str
     docId: str
-    timestampStart: Optional[str] = None
-    timestampEnd: Optional[str] = None
     page: Optional[int] = None
     heading: Optional[str] = None
     snippet: str

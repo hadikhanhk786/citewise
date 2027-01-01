@@ -83,18 +83,6 @@
       "docId": {
         "type": "string"
       },
-      "timestampStart": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "timestampEnd": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
       "heading": {
         "type": [
           "string",

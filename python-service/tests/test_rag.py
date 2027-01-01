@@ -87,8 +87,6 @@ class TestCitationFormatting:
         )
         assert citation.sourceType == "PDF"
         assert citation.page == 7
-        assert citation.timestampStart is None
-        assert citation.timestampEnd is None
 
     def test_pdf_citation_without_page(self):
         citation = Citation(
