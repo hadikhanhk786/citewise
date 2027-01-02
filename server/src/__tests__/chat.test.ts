@@ -440,6 +440,22 @@ describe('GET /api/chat/sessions/:id/messages', () => {
     expect(res.body[1].sender).toBe('ASSISTANT');
   });
 
+  it('returns 404 and no messages when the user left the session workspace', async () => {
+    (prisma.chatSession.findUnique as jest.Mock).mockResolvedValue({
+      id: SESSION_ID,
+      workspaceId: WORKSPACE_ID,
+      userId: 'user-1',
+    });
+    (prisma.workspaceMember.findUnique as jest.Mock).mockResolvedValue(null);
+
+    const res = await authed(
+      request(app).get(`/api/chat/sessions/${SESSION_ID}/messages`)
+    );
+
+    expect(res.status).toBe(404);
+    expect(prisma.chatMessage.findMany).not.toHaveBeenCalled();
+  });
+
   it('should return 404 for session owned by another user', async () => {
     (prisma.chatSession.findUnique as jest.Mock).mockResolvedValue({
       id: SESSION_ID,

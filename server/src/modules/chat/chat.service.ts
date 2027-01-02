@@ -53,6 +53,14 @@ export const chatService = {
       throw new AppError(ERROR_CODES.NOT_FOUND, { message: 'Session not found', statusCode: 404 });
     }
 
+    // Someone removed from the workspace must not keep reading its chat history
+    const membership = await prisma.workspaceMember.findUnique({
+      where: { workspaceId_userId: { workspaceId: session.workspaceId, userId } },
+    });
+    if (!membership) {
+      throw new AppError(ERROR_CODES.NOT_FOUND, { message: 'Session not found', statusCode: 404 });
+    }
+
     return prisma.chatMessage.findMany({
       where: { sessionId },
       orderBy: { createdAt: 'asc' },

@@ -44,6 +44,7 @@
 - [x] auth: invites match email case-insensitively but accounts were stored/looked up case-sensitively ("Bob@x.com" could register but not log in as bob@x.com); now stored lowercased, login lowercases (falls back to typed email for old accounts) (+ tests)
 - [x] GET /api/sources didn't include pdfDocument, so the Sources 'Pages' column was always '—'; now included (+ test)
 - [x] header health badge showed 'Healthy' when the API was unreachable (no data) or the DB was down; now 'Down' / 'Degraded' from the API's overall status. No regression test: no frontend test runner
+- [x] GET /api/chat/sessions/:id/messages still served history to users removed from the workspace; now 404 like sendMessage (+ test)
 - [x] failed chat answers are stored with an `{error:true}` citation marker, which the UI showed as a bogus '1 citation' chip with no title; now filtered in api.ts. No regression test: no frontend test runner
 - [x] dead buttons: Dashboard quick actions now open Sources/Chat; removed the top-bar Notifications bell (no notifications exist)
 - [x] test: failed chat answers persist an assistant fallback with an `{error:true}` citation marker (chat.test.ts)
